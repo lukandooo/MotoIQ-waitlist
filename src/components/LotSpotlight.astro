@@ -1,0 +1,123 @@
+---
+import { landing } from '../content/landing';
+
+// Plac aut: najpierw sama ilustracja, potem (przewinięcie albo dotknięcie)
+// reszta placu przygasa, a trzy auta dostają podświetlony obrys i etykietę.
+// Obrysy są w układzie pikseli przyciętej ilustracji (1800 × 1170,
+// public/img/plac-*.{avif,webp}); przy zmianie obrazka trzeba je zmierzyć od nowa.
+const W = 1800;
+const H = 1170;
+const CARS = [
+  {
+    id: 'safe', tone: 'ok', label: landing.how.markers.safe,
+    pts: '728,240 735,220 760,208 800,212 847,250 852,277 817,297 792,290 730,253',
+    at: [852, 228] as const,
+  },
+  {
+    id: 'deal', tone: 'ok', label: landing.how.markers.deal,
+    pts: '928,583 932,570 957,560 1003,563 1047,603 1050,623 1020,645 993,638 930,597',
+    at: [1052, 590] as const,
+  },
+  {
+    id: 'warn', tone: 'warn', label: landing.how.markers.warn,
+    pts: '1350,503 1360,477 1380,455 1447,450 1472,465 1470,483 1407,525 1380,520',
+    at: [1348, 470] as const,
+    left: true,
+  },
+];
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
+---
+
+<figure class="lot" data-lot>
+  <picture>
+    <source type="image/avif" srcset="/img/plac-800.avif 800w, /img/plac-1600.avif 1600w" sizes="(max-width: 1240px) 100vw, 1160px" />
+    <img src="/img/plac-1600.webp" srcset="/img/plac-800.webp 800w, /img/plac-1600.webp 1600w" sizes="(max-width: 1240px) 100vw, 1160px" width="1600" height="1040" loading="lazy" decoding="async" alt="Ilustracja: plac z kilkudziesięcioma używanymi autami o zmierzchu." />
+  </picture>
+  <svg class="lot-fx" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <mask id="lot-holes" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
+        <rect width={W} height={H} fill="#fff" />
+        {CARS.map((c) => <polygon points={c.pts} fill="#000" stroke="#000" stroke-width="26" stroke-linejoin="round" />)}
+      </mask>
+      <filter id="lot-glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="5" result="b" />
+        <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+    </defs>
+    <rect class="lot-dim" width={W} height={H} fill="#07060c" mask="url(#lot-holes)" />
+    {CARS.map((c) => (
+      <polygon class={`lot-ring tone-${c.tone}`} points={c.pts} fill="none" stroke-width="4" stroke-linejoin="round" pathLength="100" filter="url(#lot-glow)" />
+    ))}
+  </svg>
+  {CARS.map((c, i) => (
+    <div data-id={c.id} class={`lot-tag tone-${c.tone} ${c.left ? 'is-left' : ''}`} style={`left:${pct(c.at[0], W)};top:${pct(c.at[1], H)};--d:${i * 180}ms`}>
+      <i></i><span>{c.label}</span>
+    </div>
+  ))}
+  <button class="lot-toggle" type="button" aria-pressed="false">{landing.how.hint}</button>
+  <figcaption class="sr-only">Na ilustracji podświetlone są przykładowe oferty: dwie bez zastrzeżeń, jedna z zastrzeżeniami.</figcaption>
+</figure>
+
+<style>
+  .lot { position: relative; margin: 0; border-radius: var(--r-l); overflow: hidden; border: 1px solid var(--line); background: #1b1726; aspect-ratio: 1600 / 1040; }
+  .lot img { width: 100%; height: 100%; object-fit: cover; }
+  .lot-fx { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .lot-dim { opacity: 0; transition: opacity .9s var(--ease-out); }
+  .lot.on .lot-dim { opacity: .62; }
+  .lot-ring { stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.1s var(--ease-out) .2s; }
+  .lot.on .lot-ring { stroke-dashoffset: 0; }
+  .tone-ok.lot-ring { stroke: var(--ok); }
+  .tone-warn.lot-ring { stroke: var(--warn); }
+  .lot-tag {
+    position: absolute; display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; color: var(--cream);
+    transform: translate(10px, -50%);
+    opacity: 0; transition: opacity .5s var(--ease-out) calc(.7s + var(--d)), transform .5s var(--ease-out) calc(.7s + var(--d));
+  }
+  .lot-tag.is-left { flex-direction: row-reverse; transform: translate(calc(-100% - 10px), -50%); }
+  .lot.on .lot-tag { opacity: 1; }
+  .lot-tag span {
+    padding: 6px 11px; border-radius: var(--pill); white-space: nowrap;
+    background: color-mix(in srgb, var(--ink) 82%, transparent);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    border: 1px solid color-mix(in srgb, var(--c) 50%, var(--line));
+  }
+  .lot-tag i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 12px var(--c); flex: none; }
+  .tone-ok { --c: var(--ok); }
+  .tone-warn { --c: var(--warn); }
+  .lot-toggle {
+    position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+    height: 40px; padding: 0 16px; border-radius: var(--pill); cursor: pointer;
+    border: 1px solid var(--line); color: var(--cream); font-size: 13px; font-weight: 500;
+    background: color-mix(in srgb, var(--ink) 80%, transparent);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    transition: opacity .4s;
+  }
+  .lot.on .lot-toggle { opacity: 0; pointer-events: none; }
+  @media (max-width: 760px) {
+    .lot { border-radius: var(--r-m); }
+    .lot-tag { font-size: 11px; gap: 6px; }
+    .lot-tag span { padding: 4px 8px; }
+    .lot-toggle { font-size: 12px; height: 36px; bottom: 10px; white-space: nowrap; }
+    /* etykieta okazji pod autem, żeby nie wychodziła za prawą krawędź */
+    .lot-tag[data-id='deal'] { left: 55% !important; top: 58% !important; transform: translate(-50%, 0); }
+    .lot-tag[data-id='deal'] i { display: none; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var lot = document.querySelector('[data-lot]');
+    if (!lot) return;
+    var btn = lot.querySelector('.lot-toggle');
+    function on() { lot.classList.add('on'); if (btn) btn.setAttribute('aria-pressed', 'true'); }
+    if (btn) btn.addEventListener('click', on);
+    lot.addEventListener('click', on);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { on(); return; }
+    // Przejście, gdy plac jest dobrze w kadrze (nie od razu przy krawędzi ekranu).
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { setTimeout(on, 500); io.disconnect(); } });
+    }, { threshold: 0.75 });
+    io.observe(lot);
+  })();
+</script>

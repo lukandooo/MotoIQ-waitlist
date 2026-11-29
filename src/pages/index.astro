@@ -2,116 +2,53 @@
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import HeroScene from '../components/HeroScene.astro';
+import LotSpotlight from '../components/LotSpotlight.astro';
+import PhoneMock from '../components/PhoneMock.astro';
+import ModelIcon from '../components/ModelIcon.astro';
 import { APP_URL } from '../lib/links';
+import { landing as t } from '../content/landing';
 import '../styles/landing.css';
 
-// Liczba ofert w hero: zaokrąglona W DÓŁ do pełnego tysiąca, ustalana przy
-// wdrożeniu (suma list 6 modeli w app.motoiq.eu 29.11: 18 817). Łącznej liczby
-// nie ma w widoku dla anon, więc nie pobieramy jej na żywo.
-const OFFERS_FLOOR = '18 000';
-
 // Chipy modeli otwierają listę z gotowym filtrem (?model= to model bazowy,
-// product/src/lib/catalog.ts, SUPPORTED_MODEL_KEYS). Sylwetki są ogólne.
-const SIL = {
-  hatch: 'M2 18 L3 12 Q8 10 16 9 L22 4 Q30 2 40 3 L50 10 Q58 11 61 13 L62 18 Z',
-  sedan: 'M2 18 L3 13 Q10 11 18 10 L25 5 Q33 3 41 4 L48 9 Q58 10 62 13 L62 18 Z',
-  kombi: 'M2 18 L3 13 Q10 11 17 10 L24 5 Q32 3 52 3 L58 9 Q61 11 62 13 L62 18 Z',
-  suv: 'M2 18 L2 11 Q8 9 15 8 L21 3 Q30 1 52 2 L58 8 Q62 9 62 12 L62 18 Z',
-} as const;
-const MODELS: { key: string; label: string; body: keyof typeof SIL }[] = [
-  { key: 'golf', label: 'Golf', body: 'hatch' },
-  { key: 'passat', label: 'Passat', body: 'kombi' },
-  { key: 'a4', label: 'A4', body: 'sedan' },
-  { key: 'octavia', label: 'Octavia', body: 'kombi' },
-  { key: 'kuga', label: 'Kuga', body: 'suv' },
-  { key: 'sportage', label: 'Sportage', body: 'suv' },
+// motoiq-programme product/src/lib/catalog.ts, SUPPORTED_MODEL_KEYS).
+const MODELS = [
+  { key: 'golf', label: 'Golf' },
+  { key: 'passat', label: 'Passat' },
+  { key: 'a4', label: 'A4' },
+  { key: 'octavia', label: 'Octavia' },
+  { key: 'kuga', label: 'Kuga' },
+  { key: 'sportage', label: 'Sportage' },
+] as const;
+
+// Ikony cech w jednym stylu (linia 1,7 px, zaokrąglone końce): tarcza, metka, dymek.
+const FEATURE_ICONS = [
+  'M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6L12 3Z M8.8 12.2l2.2 2.2 4.4-4.6',
+  'M3.5 12.6V5a1.5 1.5 0 0 1 1.5-1.5h7.6l7.9 7.9a1.5 1.5 0 0 1 0 2.1l-6.5 6.5a1.5 1.5 0 0 1-2.1 0L3.5 12.6Z M8.2 8.2h.01',
+  'M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5v-8Z M8.5 9.2h7 M8.5 12.2h4.5',
 ];
 ---
 
-<Base title="MotoIQ · używane auto bez zgadywania">
+<Base title={t.meta.title}>
   <SiteHeader />
 
-  <!-- Scena hero (SVG): jedna definicja, dwa kadry (komputer i telefon). -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#0e0d14" /><stop offset=".45" stop-color="#1f1631" /><stop offset=".72" stop-color="#4a2442" /><stop offset=".86" stop-color="#83404a" />
-      </linearGradient>
-      <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffd9a0" /><stop offset=".55" stop-color="#ffb36b" /><stop offset="1" stop-color="#ff7e8a" />
-      </linearGradient>
-      <radialGradient id="glow" cx="840" cy="420" r="520" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#ff8a7a" stop-opacity=".55" /><stop offset="1" stop-color="#ff8a7a" stop-opacity="0" />
-      </radialGradient>
-      <mask id="bands" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="600">
-        <rect width="1200" height="600" fill="#fff" />
-        <rect y="352" width="1200" height="4" fill="#000" />
-        <rect y="372" width="1200" height="6" fill="#000" />
-        <rect y="392" width="1200" height="8" fill="#000" />
-        <rect y="411" width="1200" height="11" fill="#000" />
-      </mask>
-      <symbol id="car" viewBox="0 0 360 130">
-        <path fill="#09080d" d="M8 100 L4 86 Q4 74 12 70 Q60 60 112 57 Q136 30 166 22 Q230 15 290 21 Q322 30 340 50 Q353 54 355 64 L357 92 Q356 100 346 100 L318 100 A33 33 0 0 0 252 100 L118 100 A33 33 0 0 0 52 100 Z" />
-        <path fill="#ffd9a0" opacity=".28" d="M124 56 Q144 35 170 29 L216 27 L216 54 Z M224 27 L282 27 Q308 34 326 52 L224 54 Z" />
-        <rect x="342" y="66" width="12" height="7" rx="2" fill="#ff5a6a" opacity=".9" />
-        <g fill="#09080d"><circle cx="85" cy="100" r="27" /><circle cx="285" cy="100" r="27" /></g>
-        <g stroke="#2a2533" stroke-width="2" fill="none"><circle cx="85" cy="100" r="14" /><circle cx="285" cy="100" r="14" /></g>
-        <g stroke="#2a2533" stroke-width="2">
-          <g><path d="M85 86 V114 M71 100 H99" /><animateTransform attributeName="transform" type="rotate" from="0 85 100" to="360 85 100" dur="1.1s" repeatCount="indefinite" /></g>
-          <g><path d="M285 86 V114 M271 100 H299" /><animateTransform attributeName="transform" type="rotate" from="0 285 100" to="360 285 100" dur="1.1s" repeatCount="indefinite" /></g>
-        </g>
-      </symbol>
-      <g id="scene">
-        <rect width="1200" height="600" fill="url(#sky)" />
-        <g fill="#f3eee7">
-          <circle cx="120" cy="60" r="1.2" opacity=".7" /><circle cx="260" cy="120" r="1" opacity=".5" /><circle cx="410" cy="40" r="1.4" opacity=".8" />
-          <circle cx="560" cy="150" r="1" opacity=".4" /><circle cx="700" cy="70" r="1.2" opacity=".6" /><circle cx="980" cy="50" r="1.4" opacity=".7" />
-          <circle cx="1100" cy="130" r="1" opacity=".5" /><circle cx="880" cy="160" r="1" opacity=".35" /><circle cx="60" cy="190" r="1" opacity=".4" />
-        </g>
-        <rect width="1200" height="600" fill="url(#glow)" />
-        <circle cx="840" cy="410" r="175" fill="url(#sun)" mask="url(#bands)" />
-        <path fill="#1c1426" d="M0 420 Q120 396 240 410 T480 404 T720 416 T960 398 T1200 410 V600 H0Z" />
-        <path fill="#130f1b" d="M0 436 Q200 424 400 432 T800 430 T1200 434 V600 H0Z" />
-        <rect y="446" width="1200" height="34" fill="#100e17" />
-        <line x1="0" y1="463" x2="1200" y2="463" stroke="#ffd9a0" stroke-opacity=".28" stroke-width="2.5" stroke-dasharray="34 30">
-          <animate attributeName="stroke-dashoffset" from="0" to="64" dur=".7s" repeatCount="indefinite" />
-        </line>
-        <rect y="480" width="1200" height="120" fill="#0b0a10" />
-        <ellipse cx="800" cy="476" rx="210" ry="6" fill="#000" opacity=".6" />
-        <use href="#car" x="600" y="329" width="400" height="144" />
-      </g>
-    </defs>
-  </svg>
-
   <main>
-    <section class="hero grain">
+    <section class="hero grain" data-hero>
       <div class="wrap hero-text">
-        <p class="live"><span class="dot" aria-hidden="true"></span>Ponad {OFFERS_FLOOR} ofert, sprawdzane co noc</p>
-        <h1>Używane auto bez <span class="serif">zgadywania.</span></h1>
-        <p class="lede">Codziennie przeglądamy ogłoszenia z Otomoto i sprzedajemy.pl. Przy każdym mówimy, <b>czy coś budzi wątpliwości</b> i <b>ile auto jest warte</b>.</p>
+        <p class="live"><span class="dot" aria-hidden="true"></span>{t.hero.badge}</p>
+        <h1>{t.hero.title} <span class="serif">{t.hero.accent}</span></h1>
+        <p class="lede">{t.hero.lede}</p>
         <div class="actions">
-          <a class="btn btn-primary" href={APP_URL}>Zobacz oferty <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#jak">Jak to działa</a>
+          <a class="btn btn-primary" href={APP_URL}>{t.hero.ctaPrimary} <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#jak">{t.hero.ctaSecondary}</a>
         </div>
       </div>
-      <div class="scene" aria-hidden="true">
-        <svg class="scene-d" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice"><use href="#scene" /></svg>
-        <svg class="scene-m" viewBox="510 190 580 330" preserveAspectRatio="xMidYMax slice"><use href="#scene" /></svg>
-      </div>
+      <div class="scene"><HeroScene /></div>
       <div class="wrap models">
-        <p class="models-hint" id="models-hint">Albo zacznij od swojego modelu</p>
+        <p class="models-hint" id="models-hint">{t.hero.modelsHint}</p>
         <ul class="models-row" aria-labelledby="models-hint">
           {MODELS.map((m) => (
-            <li>
-              <a class="chip" href={`${APP_URL}?model=${m.key}`}>
-                <svg viewBox="0 0 64 24" aria-hidden="true">
-                  <path d={SIL[m.body]} fill="currentColor" opacity=".85" />
-                  <circle cx="16" cy="19" r="4" fill="var(--ink)" stroke="currentColor" />
-                  <circle cx="49" cy="19" r="4" fill="var(--ink)" stroke="currentColor" />
-                </svg>
-                {m.label}
-              </a>
-            </li>
+            <li><a class="chip model-chip" href={`${APP_URL}?model=${m.key}`}><ModelIcon model={m.key} />{m.label}</a></li>
           ))}
         </ul>
       </div>
@@ -119,75 +56,46 @@ const MODELS: { key: string; label: string; body: keyof typeof SIL }[] = [
 
     <section class="wrap how" id="jak" aria-labelledby="jak-title">
       <div class="sec-head">
-        <p class="eyebrow">Jak to działa</p>
-        <h2 id="jak-title">Z prawie 19 tysięcy ofert zostaje kilka, <span class="serif">którym warto się przyjrzeć.</span></h2>
+        <p class="eyebrow">{t.how.eyebrow}</p>
+        <h2 id="jak-title">{t.how.title} <span class="serif">{t.how.accent}</span></h2>
       </div>
-      <figure class="lot" data-reveal>
-        <picture>
-          <source type="image/avif" srcset="/img/plac-800.avif 800w, /img/plac-1600.avif 1600w" sizes="(max-width: 1240px) 100vw, 1160px" />
-          <img src="/img/plac-1600.webp" srcset="/img/plac-800.webp 800w, /img/plac-1600.webp 1600w" sizes="(max-width: 1240px) 100vw, 1160px" width="1600" height="1040" loading="lazy" decoding="async" alt="Ilustracja: plac z kilkudziesięcioma używanymi autami o zmierzchu." />
-        </picture>
-        <div class="mk mk-1" style="left:43.3%;top:18.8%"><i class="ok"></i><span>Bez zastrzeżeń</span></div>
-        <div class="mk mk-2" style="left:77.2%;top:40.6%"><i class="warn"></i><span>Są zastrzeżenia</span></div>
-        <div class="mk mk-3" style="left:53.3%;top:52.1%"><i class="ok"></i><span>13 400 zł taniej niż podobne</span></div>
-        <figcaption class="sr-only">Na ilustracji zaznaczone są przykładowe oferty: dwie bez zastrzeżeń, jedna z zastrzeżeniami.</figcaption>
-      </figure>
+      <LotSpotlight />
       <ol class="steps">
-        <li>
-          <span class="step-n">1</span>
-          <h3>Zbieramy</h3>
-          <p>Każdej nocy pobieramy wszystkie ogłoszenia sześciu modeli z dwóch portali.</p>
-        </li>
-        <li>
-          <span class="step-n">2</span>
-          <h3>Sprawdzamy</h3>
-          <p>Przy każdej ofercie patrzymy na 8 kluczowych informacji i porównujemy cenę z podobnymi autami.</p>
-        </li>
-        <li>
-          <span class="step-n">3</span>
-          <h3>Układamy</h3>
-          <p>Na górze lądują oferty bez zastrzeżeń. Przy reszcie piszemy, co nas zaniepokoiło.</p>
-        </li>
+        {t.how.steps.map((s, i) => (
+          <li><span class="step-n">{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></li>
+        ))}
       </ol>
     </section>
 
     <section class="wrap show" aria-labelledby="show-title">
       <div class="show-text">
-        <p class="eyebrow">Przy każdej ofercie</p>
-        <h2 id="show-title">Trzy rzeczy, których nie ma w ogłoszeniu.</h2>
+        <p class="eyebrow">{t.show.eyebrow}</p>
+        <h2 id="show-title">{t.show.title}</h2>
         <ul class="feats">
-          <li><span class="ic" aria-hidden="true"><i class="ok"></i></span><div><b>Kolor bezpieczeństwa</b><span>Zielony, bursztynowy albo czerwony, z wyjaśnieniem dlaczego.</span></div></li>
-          <li><span class="ic" aria-hidden="true">zł</span><div><b>Ile taniej niż podobne</b><span>Cena porównana z autami o zbliżonym roczniku, przebiegu i mocy.</span></div></li>
-          <li><span class="ic serif" aria-hidden="true">„</span><div><b>Co pisze sprzedawca</b><span>Dosłowne fragmenty opisu o naprawach i usterkach.</span></div></li>
+          {t.show.features.map((f, i) => (
+            <li>
+              <span class="ic" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={FEATURE_ICONS[i]} /></svg>
+              </span>
+              <div><b>{f.title}</b><span>{f.text}</span></div>
+            </li>
+          ))}
         </ul>
-        <a class="btn btn-primary" href={APP_URL}>Zobacz oferty <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href={APP_URL}>{t.show.cta} <span aria-hidden="true">→</span></a>
       </div>
-      <div class="phone" aria-hidden="true">
-        <div class="screen">
-          <div class="scr-head"><b>Oferty</b><span>Golf</span></div>
-          <div class="scr-chips"><span class="on">Golf</span><span>30 do 50 tys.</span><span>Filtry</span></div>
-          <div class="mcard">
-            <div class="ph"><span class="plq"><i class="ok"></i>bez zastrzeżeń</span></div>
-            <div class="bd"><b>Volkswagen Golf</b><span>2021 · 180 000 km · Diesel</span><div class="pr"><span>39 799 zł</span><em>12 401 zł taniej</em></div></div>
-          </div>
-          <div class="mcard">
-            <div class="ph"><span class="plq"><i class="ok"></i>bez zastrzeżeń</span></div>
-            <div class="bd"><b>Volkswagen Golf Variant</b><span>2015 · 261 166 km · Diesel</span><div class="pr"><span>19 900 zł</span><em>6 000 zł taniej</em></div></div>
-          </div>
-        </div>
-      </div>
+      <PhoneMock />
     </section>
 
     <section class="wrap price" id="cennik" aria-labelledby="cennik-title">
       <div class="price-card">
         <div>
-          <p class="eyebrow">Cennik</p>
-          <h2 id="cennik-title">Teraz bez opłat. <span class="serif">Plany wkrótce.</span></h2>
-          <p class="muted">Lista ofert jest otwarta dla wszystkich, bez zakładania konta.</p>
+          <p class="eyebrow">{t.price.eyebrow}</p>
+          <h2 id="cennik-title">{t.price.title} <span class="serif">{t.price.accent}</span></h2>
+          <p class="muted">{t.price.text}</p>
         </div>
         <div class="price-actions">
-          <a class="btn btn-primary" href={APP_URL}>Zobacz oferty</a>
-          <a class="btn btn-ghost" href="#powiadom">Daj znać o planach</a>
+          <a class="btn btn-primary" href={APP_URL}>{t.price.ctaPrimary}</a>
+          <a class="btn btn-ghost" href="#powiadom">{t.price.ctaSecondary}</a>
         </div>
       </div>
     </section>
@@ -195,11 +103,11 @@ const MODELS: { key: string; label: string; body: keyof typeof SIL }[] = [
     <section class="wrap notify" id="powiadom" aria-labelledby="powiadom-title">
       <div class="ncard grain">
         <div class="ntext">
-          <p class="eyebrow">Powiadomienia</p>
-          <h2 id="powiadom-title">Nowe modele i funkcje <span class="serif">prosto na maila.</span></h2>
-          <p class="muted">Jeden mail na ważną zmianę. Bez spamu.</p>
+          <p class="eyebrow">{t.notify.eyebrow}</p>
+          <h2 id="powiadom-title">{t.notify.title} <span class="serif">{t.notify.accent}</span></h2>
+          <p class="muted">{t.notify.text}</p>
         </div>
-        <form id="waitlist" class="form" novalidate>
+        <form id="waitlist" class="form" novalidate data-success={t.notify.success} data-submit={t.notify.submit}>
           <div class="fields">
             <label class="fld"><span>Imię</span><input id="name" name="name" type="text" required autocomplete="given-name" placeholder="Jan" /></label>
             <label class="fld"><span>E-mail</span><input id="email" name="email" type="email" required autocomplete="email" placeholder="jan@example.com" /></label>
@@ -207,9 +115,9 @@ const MODELS: { key: string; label: string; body: keyof typeof SIL }[] = [
           </div>
           <!-- honeypot dla botów -->
           <label class="hp" aria-hidden="true">Firma<input id="company" name="company" type="text" tabindex="-1" autocomplete="off" /></label>
-          <button type="submit" class="btn btn-primary submit"><span class="submit-label">Powiadom mnie</span></button>
+          <button type="submit" class="btn btn-primary submit"><span class="submit-label">{t.notify.submit}</span></button>
           <p id="msg" class="msg" role="status" aria-live="polite"></p>
-          <p class="legal">Bez spamu. Bez odsprzedaży listy. Wypiszesz się w każdej chwili, pisząc na kontakt@motoiq.eu.</p>
+          <p class="legal">{t.notify.legalNoSpam}</p>
           <!-- Art. 13 RODO: informacja o administratorze w chwili zbierania danych. -->
           <p class="legal">Administratorem danych jest Łukasz Święcicki, kontakt@motoiq.eu. Szczegóły w <a href="/polityka-prywatnosci#zapis">polityce prywatności</a>.</p>
         </form>
@@ -220,20 +128,22 @@ const MODELS: { key: string; label: string; body: keyof typeof SIL }[] = [
   <SiteFooter />
 
   <script is:inline>
-    // Ruch: przy prefers-reduced-motion zatrzymujemy animacje SVG (SMIL nie słucha CSS).
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll('svg').forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
-    }
-    // Znaczniki na placu pojawiają się po kolei, gdy ilustracja wjedzie w kadr.
-    // Bez JS i przy reduced motion są widoczne od razu (klasa armed tylko tu).
+    // Hero: --p od 0 do 1 idzie za przewijaniem (słońce zachodzi, robi się noc).
+    // Tylko transformacje i przezroczystość; przy reduced motion zostaje 0.
     (function () {
-      var lot = document.querySelector('[data-reveal]');
-      if (!lot || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      lot.classList.add('armed');
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { lot.classList.add('play'); io.disconnect(); } });
-      }, { threshold: 0.35 });
-      io.observe(lot);
+      var hero = document.querySelector('[data-hero]');
+      if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var range = hero.offsetHeight * 0.8;
+        var p = Math.min(Math.max(window.scrollY / range, 0), 1);
+        hero.style.setProperty('--p', p.toFixed(3));
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      update();
     })();
 
     // Formularz powiadomień: ten sam kontrakt API co wcześniej (/api/subscribe).
@@ -266,7 +176,7 @@ const MODELS: { key: string; label: string; body: keyof typeof SIL }[] = [
           });
           var json = await res.json();
           if (!res.ok) throw new Error(json.error || 'Coś poszło nie tak.');
-          msg.textContent = 'Zapisano. Damy znać o nowych funkcjach.';
+          msg.textContent = form.dataset.success;
           msg.classList.add('msg-ok');
           form.reset();
         } catch (err) {
@@ -274,7 +184,7 @@ const MODELS: { key: string; label: string; body: keyof typeof SIL }[] = [
           msg.classList.add('msg-err');
         } finally {
           btn.disabled = false;
-          label.textContent = 'Powiadom mnie';
+          label.textContent = form.dataset.submit;
         }
       });
     })();
