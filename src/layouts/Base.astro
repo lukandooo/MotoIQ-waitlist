@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { landing } from '../content/landing';
 
 interface Props {
   title?: string;
@@ -11,10 +12,10 @@ interface Props {
 
 const {
   title = 'MotoIQ',
-  // Długi opis: meta description (SEO), pełne zdanie z Wyceną.
-  description = 'MotoIQ codziennie przegląda ogłoszenia używanych aut z Otomoto i sprzedajemy.pl. Przy każdej ofercie pokazuje, czy coś budzi wątpliwości i ile auto jest warte. Golf, Passat, A4, Octavia, Kuga i Sportage.',
-  // Krótki opis: og/twitter (karta). Mieści się w całości na podglądzie linku.
-  ogDescription = 'Używane auta z Otomoto i sprzedajemy.pl, sprawdzone co noc. Przy każdej ofercie: czy coś budzi wątpliwości i ile auto jest warte.',
+  // Opisy domyślne są w src/content/landing.ts (meta), razem z resztą treści.
+  // Długi opis: meta description (SEO). Krótki: og/twitter (podgląd linku).
+  description = landing.meta.description,
+  ogDescription = landing.meta.ogDescription,
   noindex = false,
 } = Astro.props;
 
