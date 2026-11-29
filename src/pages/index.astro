@@ -1,806 +1,200 @@
 ---
 import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import HeroScene from '../components/HeroScene.astro';
+import LotSpotlight from '../components/LotSpotlight.astro';
+import PhoneMock from '../components/PhoneMock.astro';
+import ModelIcon from '../components/ModelIcon.astro';
+import { APP_URL } from '../lib/links';
+import { landing as t } from '../content/landing';
 import '../styles/landing.css';
+
+// Chipy modeli otwierają listę z gotowym filtrem (?model= to model bazowy,
+// motoiq-programme product/src/lib/catalog.ts, SUPPORTED_MODEL_KEYS).
+const MODELS = [
+  { key: 'golf', label: 'Golf' },
+  { key: 'passat', label: 'Passat' },
+  { key: 'a4', label: 'A4' },
+  { key: 'octavia', label: 'Octavia' },
+  { key: 'kuga', label: 'Kuga' },
+  { key: 'sportage', label: 'Sportage' },
+] as const;
+
+// Ikony cech w jednym stylu (linia 1,7 px, zaokrąglone końce): tarcza, metka, dymek.
+const FEATURE_ICONS = [
+  'M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6L12 3Z M8.8 12.2l2.2 2.2 4.4-4.6',
+  'M3.5 12.6V5a1.5 1.5 0 0 1 1.5-1.5h7.6l7.9 7.9a1.5 1.5 0 0 1 0 2.1l-6.5 6.5a1.5 1.5 0 0 1-2.1 0L3.5 12.6Z M8.2 8.2h.01',
+  'M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5v-8Z M8.5 9.2h7 M8.5 12.2h4.5',
+];
 ---
 
-<Base
-  title="MotoIQ"
-  description="MotoIQ zbiera ogłoszenia z Otomoto i sprzedajemy.pl w jednym miejscu, robi wstępną weryfikację każdej oferty i układa je od najbezpieczniejszej. Sprawdź też realną wartość rynkową konkretnego modelu dzięki Wycenie."
-  ogDescription="Ogłoszenia z wielu portali w jednym miejscu, wstępnie sprawdzone i ułożone od najbezpieczniejszej oferty."
->
-  <main class="page">
+<Base title={t.meta.title}>
+  <SiteHeader />
 
-    <!-- Top status bar -->
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-name">MotoIQ</span>
-      </div>
-      <div class="status mono">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>WCZESNY DOSTĘP · PL</span>
-        <span class="status-sep">·</span>
-        <span class="status-badge" data-default="POLSKI STARTUP" data-hover="POLSKA GUROM!!">POLSKI STARTUP</span>
-      </div>
-    </header>
-
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero-meta label">
-        <span>/ 01</span>
-        <span>WCZESNY DOSTĘP · PL</span>
-        <span class="hero-meta-line" aria-hidden="true"></span>
-      </div>
-
-      <h1 class="headline">
-        Najlepsze oferty<br/>
-        podane <em>na tacy</em><br/>
-        w kilka minut
-      </h1>
-
-      <div class="lede">
-        <p>
-          Zbieramy ogłoszenia z przeróżnych portali motoryzacyjnych w jedno miejsce.
-          Każde wczytujemy w całości i poddajemy wstępnej weryfikacji: wyłapujemy
-          czerwone flagi, takie jak historia wypadku, przebieg niepasujący do wieku
-          auta czy podejrzanie niska cena.
-        </p>
-        <p>
-          Dostajesz jedną listę, ułożoną od najbezpieczniejszej oferty, z informacją,
-          co nas zaniepokoiło przy każdej. Zamiast godzin przeglądania, kilka minut
-          na oferty, które naprawdę warto sprawdzić.
-        </p>
-        <!-- Start dostępu publicznego (27.11): lista ofert bez logowania.
-             Główny przycisk prowadzi do produktu, zapis na powiadomienia niżej (#zapis). -->
-        <div class="hero-actions">
-          <a class="hero-cta" href="https://app.motoiq.eu/">
-            <span>Zobacz oferty</span>
-            <span class="hero-cta-arrow" aria-hidden="true">→</span>
-          </a>
-          <a class="hero-notify mono" href="#zapis">Powiadom mnie o nowych funkcjach</a>
+  <main>
+    <section class="hero grain" data-hero>
+      <div class="wrap hero-text">
+        <div class="badges">
+          <p class="live"><span class="dot" aria-hidden="true"></span>{t.hero.badge}</p>
+          <p class="made"><svg class="flag" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><clipPath id="flag-r"><rect width="18" height="12" rx="2.5" /></clipPath><g clip-path="url(#flag-r)"><rect width="18" height="6" fill="#f4f1ea" /><rect y="6" width="18" height="6" fill="#dc143c" /></g></svg>{t.hero.madeIn}</p>
+        </div>
+        <h1>{t.hero.title} <span class="serif">{t.hero.accent}</span></h1>
+        <p class="lede">{t.hero.lede}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#powiadom">{t.hero.ctaPrimary}</a>
+          <a class="btn btn-ghost" href={APP_URL}>{t.hero.ctaSecondary} <span aria-hidden="true">→</span></a>
         </div>
       </div>
+      <div class="scene"><HeroScene /></div>
     </section>
 
-    <!-- Value props strip -->
-    <ul class="values mono" aria-label="Co dostajesz">
-      <li>
-        <span class="values-num">01</span>
-        <span class="values-text">Oferty z przeróżnych portali w jednym miejscu. Bez skakania między kartami.</span>
-      </li>
-      <li>
-        <span class="values-num">02</span>
-        <span class="values-text">Każde ogłoszenie przechodzi wstępną weryfikację: czerwone flagi, podejrzane dane, kompletność informacji.</span>
-      </li>
-      <li>
-        <span class="values-num">03</span>
-        <span class="values-text">Najpierw oferty bez zastrzeżeń, potem reszta. Kolejność, która oszczędza godziny.</span>
-      </li>
-    </ul>
-
-    <!-- Dla kogo -->
-    <section class="audience">
-      <div class="audience-grid">
-        <div class="audience-copy">
-          <span class="audience-label label">Dla kogo</span>
-          <h2 class="audience-title">
-            Dla każdego, kto szuka auta, a nie ma czasu na setki ofert
-            i&nbsp;<em>nieuczciwych sprzedawców.</em>
-          </h2>
-          <p class="audience-desc">
-            Bez przekopywania się przez ogłoszenia i bez stresu o wadliwe pojazdy
-            czy nieuczciwych handlarzy. Wszystko masz w jednym miejscu, a najlepsze
-            oferty, godne zaufania, dostajesz ładnie podane na tacy.
-          </p>
-        </div>
-
-        <div class="audience-card">
-          <div class="audience-card-head">
-            <span class="label">Co zyskujesz</span>
-          </div>
-          <div class="audience-row">
-            <span class="audience-key">Czas</span>
-            <span class="audience-value">Kilka minut zamiast godzin przeglądania ogłoszeń.</span>
-          </div>
-          <div class="audience-row">
-            <span class="audience-key">Nerwy</span>
-            <span class="audience-value">Czerwone flagi widzisz, zanim zadzwonisz do sprzedającego.</span>
-          </div>
-          <div class="audience-row">
-            <span class="audience-key">Dojazdy</span>
-            <span class="audience-value">Jedziesz oglądać tylko te auta, które zasługują na tę szansę.</span>
-          </div>
-          <p class="audience-note">
-            Wstępna weryfikacja nie zastępuje oględzin ani stacji diagnostycznej.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- How it works -->
-    <section class="how">
-      <div class="how-meta label">
-        <span>/ 02</span>
-        <span>JAK TO DZIAŁA</span>
-        <span class="hero-meta-line" aria-hidden="true"></span>
-      </div>
-
-      <!-- Nic laczaca: timeline 01 -> 02 -> 03 nad kartami -->
-      <div class="how-flow" aria-hidden="true">
-        <div class="how-flow-track"><span class="how-flow-fill"></span></div>
-        <span class="how-flow-node n1"></span>
-        <span class="how-flow-node n2"></span>
-        <span class="how-flow-node n3 live"></span>
-      </div>
-
-      <div class="how-grid">
-        <div class="how-step">
-          <span class="how-step-num">KROK 01</span>
-          <h3 class="how-step-title">Zbieramy wszystkie dane</h3>
-          <p class="how-step-desc">
-            Pobieramy ogłoszenia z sieci i wczytujemy każde w całości. Bierzemy
-            wszystkie dane, także te, których nie widać na pierwszy rzut oka
-            w ogłoszeniu, a które mają znaczenie przy ocenie auta. Sprowadzamy
-            je do jednego, spójnego formatu, żeby oferty z różnych portali dało
-            się uczciwie porównać.
-          </p>
-          <span class="how-step-time">pełny obraz oferty</span>
-        </div>
-
-        <div class="how-step">
-          <span class="how-step-num">KROK 02</span>
-          <h3 class="how-step-title">Zaawansowany, autorski algorytm</h3>
-          <p class="how-step-desc">
-            Najpierw rygorystyczna filtracja: do wyceny trafia tylko to, co da się
-            uczciwie porównać. Potem do pracy wchodzi nasz zaawansowany, autorski
-            algorytm matematyczny, zbudowany od podstaw. Zestawia każde auto
-            z najbardziej podobnymi egzemplarzami na rynku.
-          </p>
-          <span class="how-step-time">autorski algorytm</span>
-        </div>
-
-        <div class="how-step">
-          <span class="how-step-num">KROK 03</span>
-          <h3 class="how-step-title">Sortowanie, które trzyma balans</h3>
-          <p class="how-step-desc">
-            Na koniec wszystkie zebrane dane składamy w jedną ocenę. Sprawdzamy,
-            co się zgadza, co budzi wątpliwości i czego brakuje, i wyciągamy
-            z tego wnioski. Parametry wyważyliśmy tak, żeby na górze lądowały
-            oferty z najmniejszą liczbą zastrzeżeń. Ty dostajesz gotową listę.
-          </p>
-          <span class="how-step-time">gotowa lista</span>
-        </div>
-      </div>
-
-      <!-- Expansion strip -->
-      <div class="expansion">
-        <span class="expansion-label">ZASIĘG</span>
-        <p class="expansion-text">
-          Polska to pierwszy rynek. Granica nas nie ogranicza. Integrujemy kolejne
-          portale ogłoszeniowe w Europie, a to Ty zdecydujesz które dołączą najpierw.
-          Budujemy MotoIQ z myślą o ludziach, więc to społeczność wybiera, jaki
-          rynek wskoczy na podium jako następny.
-        </p>
-        <div class="expansion-markets">
-          <span class="market-tag active">PL · sprzedajemy.pl</span>
-          <span class="market-tag active">PL · Otomoto</span>
-          <span class="market-tag soon">DE · Mobile.de</span>
-          <span class="market-tag soon">SE · Blocket</span>
-          <span class="market-tag soon">NO · Finn.no</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Algorytm: wizualny dowod dzialania (wykres cena / przebieg) -->
-    <section class="algo" id="algo">
-      <div class="algo-meta label">
-        <span>/ 03</span>
-        <span>ALGORYTM</span>
-        <span class="hero-meta-line" aria-hidden="true"></span>
-      </div>
-
-      <div class="algo-grid">
-        <div class="algo-copy">
-          <h2 class="algo-title">
-            Zaawansowany,<br/>
-            autorski algorytm<br/>
-            <em>matematyczny.</em>
-          </h2>
-          <p class="algo-desc">
-            Sercem MotoIQ jest nasz zaawansowany, autorski model statystyczny,
-            zbudowany od podstaw. Każde auto porównujemy z najbardziej podobnymi
-            egzemplarzami na rynku: ten sam wariant, zbliżony rocznik, przebieg
-            i moc, analizowane jednocześnie. Im bardziej podobne auto, tym większa
-            jego waga. Gdy podobnych aut jest za mało, stopniowo poszerzamy
-            porównanie, a gdy i to nie wystarcza, uczciwie mówimy, że nie wyceniamy.
-          </p>
-          <p class="algo-desc">
-            Każda kropka to jedno ogłoszenie, linia to wyliczona wartość rynkowa.
-          </p>
-
-          <div class="algo-stat">
-            <!-- Liczba aktywnych ofert zaokrąglona W DÓŁ do pełnego tysiąca; ustalana przed wdrożeniem
-                 (aktywne, kanoniczne oferty śledzonych modeli, odczyt motoiq_ro). -->
-            <span class="algo-stat-label label">ponad</span>
-            <span class="algo-stat-num mono" id="algo-count" data-final="20000">0</span>
-            <span class="algo-stat-label label">aktywnych ofert w bazie</span>
-          </div>
-
-          <ul class="algo-legend" aria-hidden="true">
-            <li><span class="dot-key grey"></span> oferta</li>
-            <li><span class="dot-key line"></span> wartość rynkowa</li>
-          </ul>
-        </div>
-
-        <div class="algo-chart">
-          <svg viewBox="0 0 720 340" width="100%" preserveAspectRatio="xMidYMid meet"
-               role="img" aria-label="Wykres średniej ceny auta względem przebiegu z rozrzutem ofert">
-            <defs>
-              <linearGradient id="algoArea" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="rgba(59,130,246,.28)"/>
-                <stop offset="1" stop-color="rgba(59,130,246,0)"/>
-              </linearGradient>
-              <clipPath id="algoClip"><rect id="algoClipRect" x="64" y="0" width="0" height="340"/></clipPath>
-            </defs>
-
-            <line class="algo-gridline" x1="64" y1="72"  x2="696" y2="72"/>
-            <line class="algo-gridline" x1="64" y1="163" x2="696" y2="163"/>
-            <line class="algo-gridline" x1="64" y1="254" x2="696" y2="254"/>
-
-            <g clip-path="url(#algoClip)">
-              <path class="algo-area" d="M64,72 L127,108 L190,138 L254,163 L317,189 L380,211 L443,232 L506,251 L570,265 L696,287 L696,300 L64,300 Z"/>
-              <path class="algo-line" d="M64,72 L127,108 L190,138 L254,163 L317,189 L380,211 L443,232 L506,251 L570,265 L696,287"/>
-            </g>
-
-            <circle class="algo-dot grey" cx="112" cy="92"  r="4"/>
-            <circle class="algo-dot grey" cx="150" cy="122" r="4"/>
-            <circle class="algo-dot grey" cx="182" cy="158" r="4"/>
-            <circle class="algo-dot grey" cx="236" cy="150" r="4"/>
-            <circle class="algo-dot grey" cx="290" cy="176" r="4"/>
-            <circle class="algo-dot grey" cx="322" cy="205" r="4"/>
-            <circle class="algo-dot grey" cx="360" cy="200" r="4"/>
-            <circle class="algo-dot grey" cx="410" cy="222" r="4"/>
-            <circle class="algo-dot grey" cx="440" cy="252" r="4"/>
-            <circle class="algo-dot grey" cx="486" cy="243" r="4"/>
-            <circle class="algo-dot grey" cx="536" cy="258" r="4"/>
-            <circle class="algo-dot grey" cx="584" cy="284" r="4"/>
-            <circle class="algo-dot grey" cx="636" cy="278" r="4"/>
-
-            <!-- Oferty nad linia wartosci -->
-            <circle class="algo-dot grey" cx="210" cy="118" r="4"/>
-            <circle class="algo-dot grey" cx="350" cy="172" r="4"/>
-            <circle class="algo-dot grey" cx="470" cy="212" r="4"/>
-            <circle class="algo-dot grey" cx="600" cy="244" r="4"/>
-
-            <text class="algo-axlab" x="64"  y="326">0 km</text>
-            <text class="algo-axlab" x="330" y="326">125 000</text>
-            <text class="algo-axlab" x="636" y="326">250 000</text>
-            <text class="algo-axlab" x="64"  y="60" >cena · pln</text>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- Marki: TEST sekcja, dwa warianty do porównania -->
-    <section class="brands">
-      <div class="brands-meta label">
-        <span>/ 04</span>
-        <span>MARKI</span>
-        <span class="hero-meta-line" aria-hidden="true"></span>
-      </div>
-
-      <div class="brands-top-grid">
-        <div class="brands-copy">
-          <h2 class="brands-title">
-            Zaczynamy od marek,<br/>
-            <em>które dominują wtórny rynek.</em>
-          </h2>
-
-          <p class="brands-desc">
-            Docelowo obejmiemy 10 kluczowych marek, które stanowią
-            największą część obrotu samochodami używanymi w Polsce.
-            Na start działamy na dwóch: Volkswagenie i Audi.
-            To użytkownicy będą wybierać, która marka dołączy jako następna.
-          </p>
-        </div>
-
-        <ul class="brands-name-list" aria-label="Marki docelowo w MotoIQ">
-          <li class="brand-name-tag">Volkswagen</li>
-          <li class="brand-name-tag">Audi</li>
-          <li class="brand-name-tag">Ford</li>
-          <li class="brand-name-tag">Opel</li>
-          <li class="brand-name-tag">BMW</li>
-          <li class="brand-name-tag">Mercedes-Benz</li>
-          <li class="brand-name-tag">Toyota</li>
-          <li class="brand-name-tag">Skoda</li>
-          <li class="brand-name-tag">Renault</li>
-          <li class="brand-name-tag">Kia</li>
+    <section class="models-sec" aria-labelledby="models-hint">
+      <div class="wrap models">
+        <p class="models-hint" id="models-hint">{t.hero.modelsHint}</p>
+        <ul class="models-row" aria-labelledby="models-hint">
+          {MODELS.map((m) => (
+            <li><a class="chip model-chip" href={`${APP_URL}?model=${m.key}`}><ModelIcon model={m.key} />{m.label}</a></li>
+          ))}
         </ul>
       </div>
+    </section>
 
-      <div class="brands-marquee">
-        <div class="brands-marquee-track" id="brands-track">
-          <div class="brand-tile-m brand-vw"><img src="/logos/volkswagen-logo.svg" alt="Volkswagen" loading="lazy" /></div>
-          <div class="brand-tile-m brand-audi"><img src="/logos/audi-logo.svg" alt="Audi" loading="lazy" /></div>
-          <div class="brand-tile-m brand-ford"><img src="/logos/ford-logo.svg" alt="Ford" loading="lazy" /></div>
-          <div class="brand-tile-m brand-opel"><img src="/logos/opel-logo.svg" alt="Opel" loading="lazy" /></div>
-          <div class="brand-tile-m brand-bmw"><img src="/logos/bmw-logo.svg" alt="BMW" loading="lazy" /></div>
-          <div class="brand-tile-m brand-mercedes"><img src="/logos/mercedes-benz-logo.svg" alt="Mercedes-Benz" loading="lazy" /></div>
-          <div class="brand-tile-m brand-toyota"><img src="/logos/toyota-logo.svg" alt="Toyota" loading="lazy" /></div>
-          <div class="brand-tile-m brand-skoda"><img src="/logos/skoda-logo.svg" alt="Skoda" loading="lazy" /></div>
-          <div class="brand-tile-m brand-renault"><img src="/logos/renault-logo.svg" alt="Renault" loading="lazy" /></div>
-          <div class="brand-tile-m brand-kia"><img src="/logos/kia-logo.svg" alt="Kia" loading="lazy" /></div>
-          <!-- duplikat do płynnej pętli, musi być identyczny z setem powyżej -->
-          <div class="brand-tile-m brand-vw" aria-hidden="true"><img src="/logos/volkswagen-logo.svg" alt="" loading="lazy" /></div>
-          <div class="brand-tile-m brand-audi" aria-hidden="true"><img src="/logos/audi-logo.svg" alt="" loading="lazy" /></div>
-          <div class="brand-tile-m brand-ford" aria-hidden="true"><img src="/logos/ford-logo.svg" alt="" loading="lazy" /></div>
-          <div class="brand-tile-m brand-opel" aria-hidden="true"><img src="/logos/opel-logo.svg" alt="" loading="lazy" /></div>
-          <div class="brand-tile-m brand-bmw" aria-hidden="true"><img src="/logos/bmw-logo.svg" alt="" loading="lazy" /></div>
-          <div class="brand-tile-m brand-mercedes" aria-hidden="true"><img src="/logos/mercedes-benz-logo.svg" alt="" loading="lazy" /></div>
-          <div class="brand-tile-m brand-toyota" aria-hidden="true"><img src="/logos/toyota-logo.svg" alt="" loading="lazy" /></div>
-          <div class="brand-tile-m brand-skoda" aria-hidden="true"><img src="/logos/skoda-logo.svg" alt="" loading="lazy" /></div>
-          <div class="brand-tile-m brand-renault" aria-hidden="true"><img src="/logos/renault-logo.svg" alt="" loading="lazy" /></div>
-          <div class="brand-tile-m brand-kia" aria-hidden="true"><img src="/logos/kia-logo.svg" alt="" loading="lazy" /></div>
+    <section class="wrap how" id="jak" aria-labelledby="jak-title">
+      <div class="sec-head">
+        <p class="eyebrow">{t.how.eyebrow}</p>
+        <h2 id="jak-title">{t.how.title} <span class="serif">{t.how.accent}</span></h2>
+      </div>
+      <LotSpotlight />
+      <ol class="steps">
+        {t.how.steps.map((s, i) => (
+          <li><span class="step-n">{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="wrap show" aria-labelledby="show-title">
+      <div class="show-text">
+        <p class="eyebrow">{t.show.eyebrow}</p>
+        <h2 id="show-title">{t.show.title}</h2>
+        <ul class="feats">
+          {t.show.features.map((f, i) => (
+            <li>
+              <span class="ic" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={FEATURE_ICONS[i]} /></svg>
+              </span>
+              <div><b>{f.title}</b><span>{f.text}</span></div>
+            </li>
+          ))}
+        </ul>
+        <a class="btn btn-primary" href={APP_URL}>{t.show.cta} <span aria-hidden="true">→</span></a>
+      </div>
+      <PhoneMock />
+    </section>
+
+    <section class="wrap price" id="cennik" aria-labelledby="cennik-title">
+      <div class="price-card">
+        <div>
+          <p class="eyebrow">{t.price.eyebrow}</p>
+          <h2 id="cennik-title">{t.price.title} <span class="serif">{t.price.accent}</span></h2>
+          <p class="muted">{t.price.text}</p>
+        </div>
+        <div class="price-actions">
+          <a class="btn btn-primary" href="#powiadom">{t.price.ctaPrimary}</a>
+          <a class="btn btn-ghost" href={APP_URL}>{t.price.ctaSecondary}</a>
         </div>
       </div>
     </section>
 
-    <!-- Wycena -->
-    <section class="wycena" id="wycena">
-      <div class="wycena-meta label">
-        <span>/ 05</span>
-        <span>WYCENA</span>
-        <span class="hero-meta-line" aria-hidden="true"></span>
-      </div>
-
-      <div class="wycena-grid">
-        <div class="wycena-copy">
-          <h2 class="wycena-title">
-            Zanim zadzwonisz,<br/>
-            <em>wiedz ile to warte.</em>
-          </h2>
-          <p class="wycena-desc">
-            Masz konkretny model na oku? Wpisujesz markę, rocznik i przebieg.
-            Policzyliśmy realne średnie rynkowe z tysięcy prawdziwych cen
-            z ogłoszeń, więc dostajesz jedną liczbę: ile ten model faktycznie
-            jest wart.
-          </p>
-          <p class="wycena-desc">
-            Kupujesz, wiesz czy nie przepłacasz. Sprzedajesz, wiesz jaką cenę
-            ustawić żeby nie czekać miesiąc i nie oddać auta za grosze.
-            Jedna funkcja, dwa zastosowania.
-          </p>
-          <p class="wycena-desc">
-            Razem z wyceną zobaczysz też kilka przykładowych ofert z rynku
-            dla tego samego modelu i rocznika, żebyś mógł porównać liczbę
-            z realnymi ogłoszeniami, nie tylko zaufać liczbie na ekranie.
-          </p>
+    {/* #zapis: stary adres z aplikacji (app.motoiq.eu, link „Powiadom mnie”, ?src=app#zapis). */}
+    <span id="zapis" class="anchor" aria-hidden="true"></span>
+    <section class="wrap notify" id="powiadom" aria-labelledby="powiadom-title">
+      <div class="ncard grain">
+        <div class="ntext">
+          <p class="eyebrow">{t.notify.eyebrow}</p>
+          <h2 id="powiadom-title">{t.notify.title} <span class="serif">{t.notify.accent}</span></h2>
+          <p class="muted">{t.notify.text}</p>
         </div>
-
-        <div class="wycena-demo" aria-hidden="true">
-          <div class="wycena-demo-head">
-            <span class="label">Przykład</span>
+        <form id="waitlist" class="form" novalidate data-success={t.notify.success} data-submit={t.notify.submit}>
+          <div class="fields">
+            <label class="fld"><span>E-mail</span><input id="email" name="email" type="email" required autocomplete="email" placeholder="jan@example.com" /></label>
+            <label class="fld"><span>Imię</span><input id="name" name="name" type="text" required autocomplete="given-name" placeholder="Jan" /></label>
+            <label class="fld"><span>Telefon</span><input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+48 123 456 789" /></label>
           </div>
-          <div class="wycena-demo-row">
-            <span class="wycena-demo-label">Marka</span>
-            <span class="wycena-demo-value scramble" data-final="Volkswagen">Volkswagen</span>
-          </div>
-          <div class="wycena-demo-row">
-            <span class="wycena-demo-label">Model</span>
-            <span class="wycena-demo-value scramble" data-final="Passat B8">Passat B8</span>
-          </div>
-          <div class="wycena-demo-row">
-            <span class="wycena-demo-label">Rocznik</span>
-            <span class="wycena-demo-value scramble" data-final="2019">2019</span>
-          </div>
-          <div class="wycena-demo-row">
-            <span class="wycena-demo-label">Przebieg</span>
-            <span class="wycena-demo-value scramble" data-final="112 000 km">112 000 km</span>
-          </div>
-          <div class="wycena-demo-row">
-            <span class="wycena-demo-label">Sprzedawca</span>
-            <span class="wycena-demo-value scramble" data-final="Osoba prywatna">Osoba prywatna</span>
-          </div>
-          <div class="wycena-demo-result">
-            <span class="wycena-demo-result-label label">Realny zakres cen</span>
-            <span class="wycena-demo-result-value mono"><span id="wyc-lo">0</span> <span class="wycena-demo-sep">do</span> <span id="wyc-hi">0</span> <span class="wycena-demo-currency">PLN</span></span>
-          </div>
-        </div>
+          <!-- honeypot dla botów -->
+          <label class="hp" aria-hidden="true">Firma<input id="company" name="company" type="text" tabindex="-1" autocomplete="off" /></label>
+          <button type="submit" class="btn btn-primary submit"><span class="submit-label">{t.notify.submit}</span></button>
+          <p id="msg" class="msg" role="status" aria-live="polite"></p>
+          <p class="legal">{t.notify.legalNoSpam}</p>
+          <!-- Art. 13 RODO: informacja o administratorze w chwili zbierania danych. -->
+          <p class="legal">Administratorem danych jest Łukasz Święcicki, kontakt@motoiq.eu. Szczegóły w <a href="/polityka-prywatnosci#zapis">polityce prywatności</a>.</p>
+        </form>
       </div>
     </section>
-
-    <!-- CTA section -->
-    <section class="cta" id="zapis">
-      <div class="cta-meta label">
-        <span>/ 06</span>
-        <span>POWIADOMIENIA</span>
-        <span class="hero-meta-line" aria-hidden="true"></span>
-      </div>
-
-      <div class="cta-grid">
-        <div class="cta-copy">
-          <h2 class="cta-title">
-            Powiadom mnie<br/>
-            <em>o nowych funkcjach.</em>
-          </h2>
-          <p class="cta-desc">
-            Lista ofert jest już otwarta dla wszystkich, bez zakładania konta.
-            Zostaw kontakt, a damy znać, gdy dojdą nowe funkcje i kolejne marki.
-            Pierwsze osoby na liście mają największy wpływ na to, jak MotoIQ
-            ostatecznie wygląda.
-            <strong>Bez kart, bez zobowiązań, bez spamu.</strong>
-          </p>
-          <ul class="cta-bullets mono">
-            <li><span class="cta-bullet-dot" aria-hidden="true"></span> Informacja o nowych funkcjach, zanim ogłosimy je szerzej</li>
-            <li><span class="cta-bullet-dot" aria-hidden="true"></span> Wczesne ceny promocyjne dla pierwszych użytkowników</li>
-            <li><span class="cta-bullet-dot" aria-hidden="true"></span> Jeden mail na ważną zmianę, bez spamu</li>
-            <li><span class="cta-bullet-dot" aria-hidden="true"></span> Bezpośredni kontakt z Founderem;)</li>
-          </ul>
-        </div>
-
-        <div class="instrument">
-          <div class="instrument-head">
-            <span class="label">Powiadom mnie</span>
-            <span class="mono ticks" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </span>
-          </div>
-
-          <form id="waitlist" class="form" novalidate>
-            <div class="field">
-              <label for="name" class="label">Imię</label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                required
-                autocomplete="given-name"
-                placeholder="Jan"
-              />
-            </div>
-
-            <div class="field">
-              <label for="email" class="label">Email</label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-                autocomplete="email"
-                placeholder="jan@gmail.com"
-              />
-            </div>
-
-            <div class="field">
-              <label for="phone" class="label">Telefon</label>
-              <input
-                id="phone"
-                name="phone"
-                type="tel"
-                required
-                autocomplete="tel"
-                placeholder="+48 123 456 789"
-              />
-            </div>
-
-            <!-- honeypot for bots -->
-            <div class="hp" aria-hidden="true">
-              <label for="company">Firma</label>
-              <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
-            </div>
-
-            <button type="submit" class="submit">
-              <span class="submit-label">Powiadom mnie</span>
-              <span class="submit-arrow" aria-hidden="true">→</span>
-            </button>
-
-            <p id="msg" class="msg" role="status" aria-live="polite"></p>
-
-            <p class="legal mono">
-              Bez spamu. Bez odsprzedaży listy. Wypiszesz się w każdej chwili, pisząc na kontakt@motoiq.eu.
-            </p>
-            <!-- Art. 13 RODO: informacja o administratorze w chwili zbierania danych. -->
-            <p class="legal mono legal-admin">
-              Administratorem danych jest Łukasz Święcicki, kontakt@motoiq.eu. Szczegóły w <a href="/polityka-prywatnosci#zapis">polityce prywatności</a>.
-            </p>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <div class="footnote mono">
-      <span>MotoIQ v0.1</span>
-      <span>·</span>
-      <span>gdańsk · pl</span>
-      <span>·</span>
-      <span id="year"></span>
-      <span class="footnote-sep">·</span>
-      <a href="mailto:kontakt@motoiq.eu" class="footnote-email">kontakt@motoiq.eu</a>
-      <span class="footnote-sep">·</span>
-      <a href="/polityka-prywatnosci" class="footnote-email">polityka prywatności</a>
-    </div>
   </main>
 
-  <script is:inline>
-    // Easter egg: "POLSKI STARTUP" -> "POLSKA GUROM" na hover
-    (function () {
-      const badge = document.querySelector('.status-badge');
-      if (!badge) return;
-
-      const original = badge.dataset.default || badge.textContent;
-      const hoverText = badge.dataset.hover;
-      if (!hoverText) return;
-
-      badge.addEventListener('mouseenter', () => {
-        badge.textContent = hoverText;
-      });
-      badge.addEventListener('mouseleave', () => {
-        badge.textContent = original;
-      });
-    })();
-  </script>
+  <SiteFooter />
 
   <script is:inline>
-    // Pasek marek: mierzymy realną szerokość jednego zestawu logo (10 marek + gapy)
-    // i ustawiamy precyzyjny dystans animacji, żeby pętla zamykała się bez przeskoku.
+    // Hero: --p od 0 do 1 idzie za przewijaniem (słońce zachodzi, robi się noc).
+    // Tylko transformacje i przezroczystość; przy reduced motion zostaje 0.
     (function () {
-      const track = document.getElementById('brands-track');
-      if (!track) return;
-
-      function setLoopDistance() {
-        const tiles = Array.from(track.children);
-        const half = tiles.length / 2;
-        if (half < 1) return;
-
-        // ostatni kafel pierwszego zestawu
-        const lastOfFirstSet = tiles[half - 1];
-        const firstTile = tiles[0];
-
-        const gap = parseFloat(getComputedStyle(track).gap) || 0;
-        const distance =
-          (lastOfFirstSet.offsetLeft + lastOfFirstSet.offsetWidth) -
-          firstTile.offsetLeft +
-          gap;
-
-        track.style.setProperty('--loop-distance', `${distance}px`);
+      var hero = document.querySelector('[data-hero]');
+      if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var range = hero.offsetHeight * 0.8;
+        var p = Math.min(Math.max(window.scrollY / range, 0), 1);
+        hero.style.setProperty('--p', p.toFixed(3));
       }
-
-      // czekamy aż logo (SVG) się wczytają, inaczej offsetWidth bywa 0
-      window.addEventListener('load', setLoopDistance);
-      setLoopDistance();
-
-      // przelicz też po zmianie rozmiaru okna
-      let resizeTimer;
-      window.addEventListener('resize', () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(setLoopDistance, 200);
-      });
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      update();
     })();
-  </script>
 
-  <script is:inline>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    const form = document.getElementById('waitlist');
-    const msg = document.getElementById('msg');
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      msg.textContent = '';
-      msg.className = 'msg';
-
-      const data = new FormData(form);
-      const payload = {
-        name: data.get('name'),
-        email: data.get('email'),
-        phone: data.get('phone'),
-        company: data.get('company'),
-        // Skąd przyszedł zapis (?src= w adresie, np. shared_offer z linku do
-        // oferty w app.motoiq.eu). Serwer przepuszcza tylko proste etykiety.
-        src: new URLSearchParams(location.search).get('src'),
-      };
-
-      const btn = form.querySelector('button[type=submit]');
-      btn.disabled = true;
-      btn.querySelector('.submit-label').textContent = 'Wysyłam…';
-
-      try {
-        const res = await fetch('/api/subscribe', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        const json = await res.json();
-
-        if (!res.ok) throw new Error(json.error || 'Coś poszło nie tak.');
-
-        msg.textContent = '✓ Zapisano. Damy znać o nowych funkcjach.';
-        msg.classList.add('msg-ok');
-        form.reset();
-      } catch (err) {
-        msg.textContent = '✕ ' + (err.message || 'Spróbuj jeszcze raz.');
-        msg.classList.add('msg-err');
-      } finally {
-        btn.disabled = false;
-        btn.querySelector('.submit-label').textContent = 'Powiadom mnie';
-      }
-    });
-  </script>
-
-  <script is:inline>
-    // Wykres algorytmu: animacja startuje dopiero gdy sekcja wjezdza w kadr.
+    // Formularz powiadomień: ten sam kontrakt API co wcześniej (/api/subscribe).
     (function () {
-      const algo = document.getElementById('algo');
-      if (!algo) return;
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      // Kropki-oferty: opoznienie wg pozycji X — pojawiaja sie w miare jak linia sunie.
-      algo.querySelectorAll('.algo-dot').forEach((d) => {
-        const cx = parseFloat(d.getAttribute('cx'));
-        const delay = Math.round(((cx - 64) / 632) * 1800) + 300;
-        d.style.setProperty('--d', delay + 'ms');
-      });
-
-      const countEl = document.getElementById('algo-count');
-      const FINAL = parseInt(countEl.dataset.final, 10);
-      const fmt = (n) => n.toLocaleString('pl-PL');
-      function countUp() {
-        if (reduce) { countEl.textContent = fmt(FINAL); return; }
-        const dur = 1600, t0 = performance.now();
-        function tick(now) {
-          const p = Math.min((now - t0) / dur, 1);
-          const e = 1 - Math.pow(1 - p, 3);
-          countEl.textContent = fmt(Math.round(FINAL * e));
-          if (p < 1) requestAnimationFrame(tick);
-          else countEl.textContent = fmt(FINAL);
+      var form = document.getElementById('waitlist');
+      var msg = document.getElementById('msg');
+      if (!form) return;
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        msg.textContent = '';
+        msg.className = 'msg';
+        var data = new FormData(form);
+        var payload = {
+          name: data.get('name'),
+          email: data.get('email'),
+          phone: data.get('phone'),
+          company: data.get('company'),
+          // Skąd przyszedł zapis (?src= w adresie, np. app z app.motoiq.eu).
+          src: new URLSearchParams(location.search).get('src'),
+        };
+        var btn = form.querySelector('button[type=submit]');
+        var label = btn.querySelector('.submit-label');
+        btn.disabled = true;
+        label.textContent = 'Wysyłam…';
+        try {
+          var res = await fetch('/api/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          var json = await res.json();
+          if (!res.ok) throw new Error(json.error || 'Coś poszło nie tak.');
+          msg.textContent = form.dataset.success;
+          msg.classList.add('msg-ok');
+          form.reset();
+        } catch (err) {
+          msg.textContent = (err && err.message) || 'Spróbuj jeszcze raz.';
+          msg.classList.add('msg-err');
+        } finally {
+          btn.disabled = false;
+          label.textContent = form.dataset.submit;
         }
-        requestAnimationFrame(tick);
-      }
-
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          algo.classList.add('play');
-          countUp();
-          io.disconnect();
-        });
-      }, { threshold: 0.35 });
-      io.observe(algo);
-    })();
-  </script>
-
-  <script is:inline>
-    // Sekcja 02: stagger kart + nic laczaca odpalane przy wejsciu w kadr.
-    (function () {
-      const how = document.querySelector('.how');
-      const grid = document.querySelector('.how-grid');
-      if (!how || !grid) return;
-      how.classList.add('is-armed');
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          how.classList.add('play');
-          io.disconnect();
-        });
-      }, { threshold: 0.4 });
-      io.observe(grid);
-    })();
-  </script>
-
-  <script is:inline>
-    // Sekcja 06 (CTA): stagger bulletow + ticki jako pasek postepu + blysk sukcesu.
-    (function () {
-      const cta = document.querySelector('.cta');
-      const form = document.getElementById('waitlist');
-      const ticksWrap = document.querySelector('.ticks');
-      if (!cta || !form || !ticksWrap) return;
-      const ticks = Array.from(ticksWrap.querySelectorAll('span'));
-      const N = ticks.length;
-
-      // Stagger bulletow przy wejsciu w kadr
-      cta.classList.add('is-armed');
-      const bullets = cta.querySelector('.cta-bullets') || cta;
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          cta.classList.add('play');
-          io.disconnect();
-        });
-      }, { threshold: 0.3 });
-      io.observe(bullets);
-
-      // Ticki jako pasek postepu: ile wymaganych pol jest poprawnie wypelnionych
-      const required = ['name', 'email', 'phone'];
-      let doneState = false;
-      function fieldValid(name) {
-        const el = form.elements[name];
-        if (!el) return false;
-        if (el.type === 'email') return el.value.trim() !== '' && el.checkValidity();
-        return el.value.trim() !== '';
-      }
-      function updateProgress() {
-        if (doneState) return;
-        const count = required.filter(fieldValid).length;
-        const lit = Math.round((count / required.length) * N);
-        ticks.forEach((t, i) => t.classList.toggle('lit', i < lit));
-      }
-      form.addEventListener('input', updateProgress);
-
-      // Sukces: wszystkie ticki niebieskie + blysk, potem powrot do stanu ambient
-      const msg = document.getElementById('msg');
-      if (msg) {
-        new MutationObserver(() => {
-          if (!msg.classList.contains('msg-ok')) return;
-          doneState = true;
-          ticks.forEach((t) => t.classList.remove('lit'));
-          ticksWrap.classList.add('done', 'flash');
-          setTimeout(() => ticksWrap.classList.remove('flash'), 700);
-          setTimeout(() => {
-            ticksWrap.classList.remove('done');
-            doneState = false;
-            updateProgress();
-          }, 3000);
-        }).observe(msg, { attributes: true, attributeFilter: ['class'] });
-      }
-    })();
-  </script>
-
-  <script is:inline>
-    // Sekcja 05 (Wycena): count-up ceny przy wejsciu w kadr + scramble wartosci.
-    (function () {
-      const wyc = document.getElementById('wycena');
-      if (!wyc) return;
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const lo = document.getElementById('wyc-lo');
-      const hi = document.getElementById('wyc-hi');
-      const LO = 64900, HI = 71200;
-      const fmt = (n) => n.toLocaleString('pl-PL');
-
-      function countUp() {
-        const rv = wyc.querySelector('.wycena-demo-result-value');
-        if (reduce) { lo.textContent = fmt(LO); hi.textContent = fmt(HI); return; }
-        const dur = 1500, t0 = performance.now();
-        function tick(now) {
-          const p = Math.min((now - t0) / dur, 1);
-          const e = 1 - Math.pow(1 - p, 3);
-          lo.textContent = fmt(Math.round(LO * e));
-          hi.textContent = fmt(Math.round(HI * e));
-          if (p < 1) requestAnimationFrame(tick);
-          else {
-            lo.textContent = fmt(LO);
-            hi.textContent = fmt(HI);
-            rv.classList.add('lock');
-            setTimeout(() => rv.classList.remove('lock'), 900);
-          }
-        }
-        requestAnimationFrame(tick);
-      }
-
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          countUp();
-          io.disconnect();
-        });
-      }, { threshold: 0.3 });
-      io.observe(wyc.querySelector('.wycena-demo'));
-
-      // Scramble wartosci specyfikacji na hover
-      const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%@/<>*';
-      function scramble(el) {
-        const final = el.dataset.final, len = final.length;
-        let frame = 0; const steps = 28;
-        clearInterval(el._iv);
-        el._iv = setInterval(() => {
-          let out = '';
-          for (let i = 0; i < len; i++) {
-            if (final[i] === ' ') { out += ' '; continue; }
-            out += (i < (frame / steps) * len) ? final[i] : CH[Math.floor(Math.random() * CH.length)];
-          }
-          el.textContent = out; frame++;
-          if (frame > steps) { clearInterval(el._iv); el.textContent = final; }
-        }, 42);
-      }
-      wyc.querySelectorAll('.scramble').forEach((el) => el.addEventListener('mouseenter', () => scramble(el)));
+      });
     })();
   </script>
 </Base>

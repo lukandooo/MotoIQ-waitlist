@@ -1,0 +1,116 @@
+---
+// Ogólny telefon (bez marki) z paskiem statusu, paskiem adresu przeglądarki
+// i ekranem listy MotoIQ w nowym stylu.
+// Dane kart: prawdziwe oferty z listy app.motoiq.eu z 29.11.2026.
+// Zdjęcia: ilustracyjne, wygenerowane przez Łukasza (nie zdjęcia sprzedawców),
+// public/img/oferta-*.{avif,webp}, 640 × 360.
+const CARDS = [
+  { title: 'Skoda Octavia', meta: '2022 · 97 806 km · Diesel', price: '63 900 zł', deal: '19 000 zł taniej', img: 'oferta-octavia' },
+  { title: 'Ford Kuga', meta: '2019 · 142 115 km · Benzyna', price: '51 700 zł', deal: '16 200 zł taniej', img: 'oferta-kuga' },
+];
+---
+
+<div class="phone" aria-hidden="true">
+  <div class="screen">
+    <div class="status">
+      <span class="time">9:41</span>
+      <span class="island"></span>
+      <span class="sys">
+        <!-- zasięg -->
+        <svg width="18" height="12" viewBox="0 0 18 12" shape-rendering="geometricPrecision">
+          <rect x="0" y="8" width="3.2" height="4" rx="1" fill="currentColor" />
+          <rect x="4.8" y="5.5" width="3.2" height="6.5" rx="1" fill="currentColor" />
+          <rect x="9.6" y="3" width="3.2" height="9" rx="1" fill="currentColor" />
+          <rect x="14.4" y="0" width="3.2" height="12" rx="1" fill="currentColor" />
+        </svg>
+        <!-- Wi-Fi: trzy łuki i kropka, rysowane kreską -->
+        <svg width="17" height="12" viewBox="0 0 17 12" shape-rendering="geometricPrecision" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <path d="M1.4 4.3a10.2 10.2 0 0 1 14.2 0" />
+          <path d="M4 7a6.4 6.4 0 0 1 9 0" />
+          <path d="M6.6 9.6a2.7 2.7 0 0 1 3.8 0" />
+        </svg>
+        <!-- bateria -->
+        <svg width="27" height="13" viewBox="0 0 27 13" shape-rendering="geometricPrecision">
+          <rect x="0.75" y="0.75" width="22.5" height="11.5" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.5" />
+          <rect x="2.6" y="2.6" width="18.8" height="7.8" rx="2" fill="currentColor" />
+          <path d="M24.8 4.6v3.8a2.1 2.1 0 0 0 0-3.8Z" fill="currentColor" fill-opacity=".45" />
+        </svg>
+      </span>
+    </div>
+    <div class="urlbar">
+      <svg width="10" height="13" viewBox="0 0 10 13" shape-rendering="geometricPrecision"><path d="M2.5 5.6V4a2.5 2.5 0 0 1 5 0v1.6" fill="none" stroke="currentColor" stroke-width="1.5" /><rect x="0.8" y="5.4" width="8.4" height="6.8" rx="1.8" fill="currentColor" /></svg>
+      <span>app.motoiq.eu</span>
+    </div>
+    <div class="app">
+      <div class="app-top">
+        <span class="app-logo"><i></i>MotoIQ</span>
+        <span class="app-count">18 817 ofert</span>
+      </div>
+      <div class="app-chips"><span class="on">Wszystkie</span><span>Bez zastrzeżeń</span><span>Filtry</span></div>
+      {CARDS.map((c) => (
+        <div class="card">
+          <div class="photo">
+            <picture>
+              <source type="image/avif" srcset={`/img/${c.img}.avif`} />
+              <img src={`/img/${c.img}.webp`} alt="" width="640" height="360" loading="lazy" decoding="async" />
+            </picture>
+            <span class="plq"><i></i>bez zastrzeżeń</span>
+          </div>
+          <div class="bd">
+            <b>{c.title}</b>
+            <span class="meta">{c.meta}</span>
+            <div class="pr"><span>{c.price}</span><em>{c.deal}</em></div>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="home"></div>
+  </div>
+</div>
+
+<style>
+  .phone {
+    width: 320px; height: 656px; margin: 0 auto; position: relative;
+    border-radius: 54px; padding: 11px;
+    background: linear-gradient(145deg, #3a3546, #15131d 40%, #2a2633);
+    box-shadow: 0 40px 120px -30px color-mix(in srgb, var(--sun-1) 40%, transparent), inset 0 0 0 1.5px #4a4458, 0 0 0 1px #0a090e;
+  }
+  .phone::before, .phone::after { content: ""; position: absolute; width: 3px; border-radius: 2px; background: #2a2633; }
+  .phone::before { left: -3px; top: 120px; height: 56px; }
+  .phone::after { right: -3px; top: 150px; height: 84px; }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 44px; overflow: hidden; background: var(--ink); display: flex; flex-direction: column; }
+  .status { height: 52px; padding: 0 26px 0 32px; display: flex; align-items: center; justify-content: space-between; color: #fff; flex: none; }
+  .time { font-size: 15.5px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .island { position: absolute; left: 50%; top: 11px; transform: translateX(-50%); width: 98px; height: 30px; border-radius: 20px; background: #000; }
+  .sys { display: flex; align-items: center; gap: 6px; }
+  .sys svg { display: block; }
+  .urlbar {
+    margin: 0 14px 10px; height: 34px; border-radius: 12px; flex: none;
+    background: var(--ink-3); color: var(--dim);
+    display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px;
+  }
+  .urlbar span { color: var(--cream); }
+  .app { flex: 1; padding: 0 14px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .app-top { display: flex; justify-content: space-between; align-items: center; }
+  .app-logo { display: flex; align-items: center; gap: 6px; font-weight: 650; font-size: 15px; }
+  .app-logo i { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(180deg, var(--sun-3), var(--sun-1)); }
+  .app-count { font-size: 11px; color: var(--dim); }
+  .app-chips { display: flex; gap: 6px; }
+  .app-chips span { height: 30px; padding: 0 10px; border-radius: var(--pill); border: 1px solid var(--line); background: var(--ink-2); font-size: 12px; display: inline-flex; align-items: center; white-space: nowrap; }
+  .app-chips span.on { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  .card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; flex: none; }
+  .photo { aspect-ratio: 16 / 9; position: relative; background: #241a33; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .plq { position: absolute; left: 8px; top: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 7px; border-radius: var(--pill); font-size: 11px; font-weight: 600; color: var(--cream); background: color-mix(in srgb, var(--ink) 80%, transparent); border: 1px solid color-mix(in srgb, var(--ok) 50%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .plq i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+  .bd { padding: 9px 12px 10px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+  .meta { font-size: 11px; color: var(--dim); }
+  .pr { display: flex; justify-content: space-between; align-items: baseline; margin-top: 3px; }
+  .pr span { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .pr em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--ok); }
+  .home { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 120px; height: 4px; border-radius: 3px; background: var(--cream); opacity: .8; }
+  @media (max-width: 760px) {
+    .phone { width: 290px; height: 594px; border-radius: 50px; }
+    .screen { border-radius: 40px; }
+  }
+</style>

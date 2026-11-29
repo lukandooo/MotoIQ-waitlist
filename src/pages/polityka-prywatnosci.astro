@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import '../styles/landing.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 // Polityka prywatności. Źródło tekstu: motoiq-programme,
 // docs/prawne/polityka-prywatnosci.md. Zmiana tekstu = zmiana w obu miejscach
@@ -16,16 +17,8 @@ import '../styles/landing.css';
   description="Kto odpowiada za dane w MotoIQ, jakie dane zbieramy przy zapisie na powiadomienia i przeglądaniu ofert, jak długo je trzymamy i jakie masz prawa."
   ogDescription="Polityka prywatności MotoIQ."
 >
-  <main class="page">
-    <header class="topbar">
-      <a class="brand" href="/" aria-label="MotoIQ, strona główna">
-        <span class="brand-name">MotoIQ</span>
-      </a>
-      <div class="status mono">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>WCZESNY DOSTĘP · PL</span>
-      </div>
-    </header>
+  <SiteHeader />
+  <main class="wrap">
 
     <article class="pp">
       <div class="pp-meta label">
@@ -117,16 +110,8 @@ import '../styles/landing.css';
       </section>
     </article>
 
-    <div class="footnote mono">
-      <span>MotoIQ v0.1</span>
-      <span>·</span>
-      <span>gdańsk · pl</span>
-      <span class="footnote-sep">·</span>
-      <a href="mailto:kontakt@motoiq.eu" class="footnote-email">kontakt@motoiq.eu</a>
-      <span class="footnote-sep">·</span>
-      <a href="/" class="footnote-email">strona główna</a>
-    </div>
   </main>
+  <SiteFooter />
 </Base>
 
 <style>
@@ -155,7 +140,7 @@ import '../styles/landing.css';
 
   .pp-title {
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 650;
     font-size: clamp(34px, 5vw, 56px);
     line-height: 1;
     letter-spacing: -0.035em;
@@ -163,9 +148,10 @@ import '../styles/landing.css';
   }
 
   .pp-title em {
+    font-family: var(--font-serif);
     font-style: italic;
-    font-weight: 500;
-    color: var(--accent);
+    font-weight: 350;
+    color: var(--sun-3);
   }
 
   .pp-date {

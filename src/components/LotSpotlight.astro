@@ -1,0 +1,145 @@
+---
+import { landing } from '../content/landing';
+
+// Plac aut: najpierw sama ilustracja. Gdy plac dojdzie do górnej części ekranu
+// (albo po dotknięciu), reszta placu przygasa, a trzy auta dostają miękki
+// reflektor, świetlisty pierścień na ziemi i pinezkę z etykietą. Przewinięcie
+// z powrotem w górę cofa ten stan.
+// Reflektor nie musi trafiać w krawędź auta, więc nie wygląda krzywo przy
+// każdej szerokości ekranu. Współrzędne: piksele przyciętej ilustracji
+// (1800 × 1170, public/img/plac-*); przy zmianie obrazka zmierzyć od nowa.
+// Kolory jak w produkcie: zielony = bez zastrzeżeń, czerwony = podwyższone ryzyko.
+const W = 1800;
+const H = 1170;
+const PIN = 92; // wysokość pinezki nad dachem
+const CARS = [
+  // c: środek auta, a: obrót pierścienia (auta w prawym rzędzie stoją przodem w drugą stronę)
+  { id: 'safe', tone: 'ok', label: landing.how.markers.safe, c: [790, 252], roof: 214, rx: 82, ry: 44, a: 28 },
+  { id: 'deal', tone: 'ok', label: landing.how.markers.deal, c: [989, 602], roof: 566, rx: 82, ry: 44, a: 28 },
+  { id: 'risk', tone: 'bad', label: landing.how.markers.risk, c: [1410, 482], roof: 442, rx: 94, ry: 49, a: -22, left: true },
+];
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
+---
+
+<figure class="lot" data-lot>
+  <picture>
+    <source type="image/avif" srcset="/img/plac-800.avif 800w, /img/plac-1600.avif 1600w" sizes="(max-width: 1240px) 100vw, 1160px" />
+    <img src="/img/plac-1600.webp" srcset="/img/plac-800.webp 800w, /img/plac-1600.webp 1600w" sizes="(max-width: 1240px) 100vw, 1160px" width="1600" height="1040" loading="lazy" decoding="async" alt="Ilustracja: plac z kilkudziesięcioma używanymi autami o zmierzchu." />
+  </picture>
+  <svg class="lot-fx" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="lot-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26" /></filter>
+      <filter id="lot-glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="6" result="b" />
+        <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+      <mask id="lot-holes" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
+        <rect width={W} height={H} fill="#fff" />
+        {CARS.map((k) => (
+          <ellipse cx={k.c[0]} cy={k.c[1]} rx={k.rx + 22} ry={k.ry + 22} fill="#000" filter="url(#lot-soft)" transform={`rotate(${k.a} ${k.c[0]} ${k.c[1]})`} />
+        ))}
+      </mask>
+    </defs>
+    <rect class="lot-dim" width={W} height={H} fill="#07060c" mask="url(#lot-holes)" />
+    {CARS.map((k) => (
+      <g class={`lot-mark tone-${k.tone}`}>
+        <ellipse class="lot-halo" cx={k.c[0]} cy={k.c[1] + (k.a > 0 ? 10 : 0)} rx={k.rx} ry={k.ry} transform={`rotate(${k.a} ${k.c[0]} ${k.c[1] + (k.a > 0 ? 10 : 0)})`} filter="url(#lot-glow)" />
+        <line class="lot-stem" x1={k.c[0]} y1={k.roof} x2={k.c[0]} y2={k.roof - PIN} />
+      </g>
+    ))}
+  </svg>
+  {CARS.map((k, i) => (
+    <div data-id={k.id} class={`lot-tag tone-${k.tone} ${k.left ? 'is-left' : ''}`} style={`left:${pct(k.c[0], W)};top:${pct(k.roof - PIN, H)};--d:${i * 160}ms`}>
+      <i></i><span>{k.label}</span>
+    </div>
+  ))}
+  <ul class="lot-legend" aria-hidden="true">
+    {CARS.map((k) => <li class={`tone-${k.tone}`}><i></i>{k.label}</li>)}
+  </ul>
+  <button class="lot-toggle" type="button" aria-pressed="false">{landing.how.hint}</button>
+  <figcaption class="sr-only">Na ilustracji wyróżnione są przykładowe oferty: dwie bez zastrzeżeń, jedna z podwyższonym ryzykiem.</figcaption>
+</figure>
+
+<style>
+  .lot { position: relative; margin: 0; border-radius: var(--r-l); overflow: hidden; border: 1px solid var(--line); background: #1b1726; aspect-ratio: 1600 / 1040; cursor: pointer; }
+  .lot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lot-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .tone-ok { --c: var(--ok); }
+  .tone-bad { --c: var(--bad); }
+
+  .lot-dim { opacity: 0; transition: opacity .8s var(--ease-out); }
+  .lot.on .lot-dim { opacity: .66; }
+
+  .lot-mark { opacity: 0; transition: opacity .6s var(--ease-out) .2s; }
+  .lot.on .lot-mark { opacity: 1; }
+  .lot-halo { fill: color-mix(in srgb, var(--c) 14%, transparent); stroke: var(--c); stroke-width: 3; }
+  .lot-stem { stroke: var(--c); stroke-width: 2.5; stroke-linecap: round; opacity: .9; }
+
+  .lot-tag {
+    position: absolute; display: flex; align-items: center; gap: 8px; pointer-events: none;
+    font-size: 13px; font-weight: 600; color: var(--cream);
+    transform: translate(-7px, -50%) translateY(8px);
+    opacity: 0; transition: opacity .45s var(--ease-out), transform .45s var(--ease-out);
+  }
+  .lot-tag.is-left { flex-direction: row-reverse; transform: translate(calc(-100% + 7px), -50%) translateY(8px); }
+  .lot.on .lot-tag { opacity: 1; transform: translate(-7px, -50%); transition-delay: calc(.45s + var(--d)); }
+  .lot.on .lot-tag.is-left { transform: translate(calc(-100% + 7px), -50%); }
+  .lot-tag i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent), 0 0 16px var(--c); flex: none; }
+  .lot-tag span {
+    padding: 6px 11px; border-radius: var(--pill); white-space: nowrap;
+    background: color-mix(in srgb, var(--ink) 84%, transparent);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    border: 1px solid color-mix(in srgb, var(--c) 55%, var(--line));
+  }
+
+  .lot-legend { display: none; position: absolute; left: 10px; right: 10px; bottom: 10px; list-style: none; flex-wrap: wrap; gap: 6px; opacity: 0; transition: opacity .5s var(--ease-out) .5s; pointer-events: none; }
+  .lot-legend li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: var(--pill); font-size: 11px; font-weight: 600; background: color-mix(in srgb, var(--ink) 84%, transparent); border: 1px solid color-mix(in srgb, var(--c) 55%, var(--line)); }
+  .lot-legend i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+  .lot-toggle {
+    position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+    height: 40px; padding: 0 16px; border-radius: var(--pill); cursor: pointer;
+    border: 1px solid var(--line); color: var(--cream); font-size: 13px; font-weight: 500;
+    background: color-mix(in srgb, var(--ink) 80%, transparent);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    transition: opacity .4s, visibility 0s;
+  }
+  /* Ukryty przycisk znika też z kolejności Tab (visibility po wygaszeniu). */
+  .lot.on .lot-toggle { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .4s, visibility 0s .4s; }
+
+  @media (max-width: 760px) {
+    .lot { border-radius: var(--r-m); }
+    .lot-tag { font-size: 11px; gap: 6px; }
+    .lot-tag i { width: 10px; height: 10px; }
+    .lot-tag span { padding: 4px 8px; }
+    .lot-toggle { font-size: 12px; height: 36px; bottom: 10px; white-space: nowrap; }
+    /* na wąskim ekranie same pinezki na obrazku, etykiety w legendzie pod spodem */
+    .lot-tag span { display: none; }
+    .lot-legend { display: flex; }
+    .lot.on .lot-legend { opacity: 1; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var lot = document.querySelector('[data-lot]');
+    if (!lot) return;
+    var btn = lot.querySelector('.lot-toggle');
+    function set(on) {
+      lot.classList.toggle('on', on);
+      if (btn) btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    lot.addEventListener('click', function () { set(!lot.classList.contains('on')); });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { set(true); return; }
+    // Stan idzie za przewijaniem w obie strony: włączony, gdy górna krawędź
+    // placu przejdzie powyżej 45% wysokości ekranu, wyłączony, gdy wróci niżej.
+    var last = null, ticking = false;
+    function check() {
+      ticking = false;
+      var on = lot.getBoundingClientRect().top < window.innerHeight * 0.45;
+      if (on !== last) { last = on; set(on); }
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+    window.addEventListener('resize', check);
+    check();
+  })();
+</script>

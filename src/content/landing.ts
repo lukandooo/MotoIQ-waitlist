@@ -1,0 +1,100 @@
+// ============================================================================
+// Wszystkie teksty strony głównej w jednym miejscu.
+// ----------------------------------------------------------------------------
+// Ten plik edytuje agent od treści (albo Łukasz). Strona tylko go czyta, więc
+// zmiana tekstu nie wymaga dotykania układu.
+//
+// Zasady:
+// - limit przy każdym polu to górna granica, żeby układ się nie rozjechał
+//   (szczególnie na telefonie 375 px),
+// - bez myślników (— i –), bez obietnic, których produkt nie spełnia,
+// - pole `accent` to fragment nagłówka w kursywie Fraunces (akcent retro):
+//   jedno do czterech słów na końcu nagłówka,
+// - jedna forma: „ty” małą literą, bez form czasu przeszłego zdradzających płeć,
+// - zakres produktu: 6 modeli (Golf, Passat, A4, Octavia, Kuga, Sportage),
+//   źródło prawdy: motoiq-programme, product/src/lib/catalog.ts.
+// Teksty zatwierdzone przez Łukasza 29.11.2026.
+// ============================================================================
+
+export const landing = {
+  meta: {
+    title: 'MotoIQ · używane auto bez zgadywania', // do 60 znaków (36)
+    // NOWE pola: dziś te teksty są wpisane na sztywno w src/layouts/Base.astro.
+    // Base.astro musi zacząć je czytać stąd (osobna, drobna zmiana w kodzie).
+    description: 'Ponad 18 000 ofert używanych aut z Otomoto i sprzedajemy.pl. Przy każdej piszemy, co budzi wątpliwości. Golf, Passat, A4, Octavia, Kuga, Sportage.', // około 150 znaków (146), wyszukiwarki
+    ogDescription: 'Używane auto bez zgadywania. Nie bierzemy pieniędzy od sprzedających, więc piszemy wprost, co budzi wątpliwości.', // około 120 znaków (112), podgląd linku
+  },
+
+  hero: {
+    badge: 'Bez ofert sponsorowanych. Ponad 18 000 aut', // do 45 znaków (42); liczba aktywnych ofert zaokrąglona w dół
+    title: 'Używane auto bez', // razem z accent do 6 słów (4)
+    accent: 'zgadywania.',
+    lede: 'Nie sprzedajemy aut i nie bierzemy pieniędzy od sprzedających. Przy każdej ofercie z Otomoto i sprzedajemy.pl piszemy, co budzi wątpliwości.', // do 25 słów (20)
+    // Zmiana w index.astro: ctaPrimary prowadzi do #powiadom, ctaSecondary do APP_URL.
+    ctaPrimary: 'Zapisz się', // do 3 słów (2)
+    ctaSecondary: 'Zobacz oferty', // do 3 słów (2)
+    modelsHint: 'Albo wybierz swój model', // do 6 słów (4)
+    madeIn: 'Polski produkt', // plakietka z flagą obok licznika, do 3 słów (2)
+  },
+
+  footer: {
+    madeIn: 'Zrobione w Gdańsku', // przy fladze w stopce, do 4 słów (3)
+  },
+
+  how: {
+    eyebrow: 'Jak to działa', // do 3 słów (3)
+    title: 'Z ponad 18 000 ofert na górę trafiają te,', // razem z accent do 14 słów (12)
+    accent: 'którym warto się przyjrzeć.',
+    // Etykiety na ilustracji placu (do 4 słów każda). Kolory są stałe i znaczą
+    // to samo co w aplikacji: dwie zielone (bez zastrzeżeń), jedna czerwona
+    // (podwyższone ryzyko). Czerwony = „podwyższone ryzyko”, nie „zastrzeżenia”
+    // (te w aplikacji są pomarańczowe), więc etykieta risk musi o tym mówić.
+    markers: {
+      safe: 'Bez zastrzeżeń', // zielona (2)
+      deal: '13 400 zł taniej', // zielona (3)
+      risk: 'Podwyższone ryzyko', // czerwona (2)
+    },
+    hint: 'Przewiń albo dotknij auta', // do 9 słów (4)
+    steps: [
+      // title: 1 słowo; text: do 15 słów
+      { title: 'Zbieramy', text: 'Co noc pobieramy wszystkie ogłoszenia sześciu modeli z Otomoto i sprzedajemy.pl.' }, // 11
+      { title: 'Sprawdzamy', text: 'Patrzymy na 8 kluczowych informacji. AI czyta opis i wyłapuje wzmianki o naprawach.' }, // 13
+      { title: 'Układamy', text: 'Na górze są oferty bez zastrzeżeń. Przy reszcie piszemy, co budzi wątpliwości.' }, // 12
+    ],
+  },
+
+  show: {
+    eyebrow: 'Co zobaczysz przy ofercie', // do 4 słów (4); nie „przy każdej”, bo cytaty są tylko przy części ofert
+    title: 'Trzy rzeczy, które sprawdzamy za ciebie.', // do 8 słów (6)
+    // Ikony są stałe i w tej kolejności: tarcza, metka z ceną, dymek.
+    features: [
+      // title: do 4 słów; text: do 12 słów
+      { title: 'Kolor bezpieczeństwa', text: 'Zielony znaczy bez zastrzeżeń, czerwony podwyższone ryzyko. Zawsze z wyjaśnieniem dlaczego.' }, // 11
+      { title: 'Ile taniej niż podobne', text: 'Cena na tle tego samego wariantu o zbliżonym roczniku, przebiegu i mocy.' }, // 12
+      { title: 'Co pisze sprzedawca', text: 'Gdy opis wspomina o naprawach lub usterkach, AI pokazuje dosłowny fragment.' }, // 11
+    ],
+    cta: 'Zobacz oferty',
+  },
+
+  price: {
+    eyebrow: 'Cennik',
+    title: 'Teraz bez opłat.', // razem z accent do 6 słów (5)
+    accent: 'Plany wkrótce.',
+    text: 'Bez zakładania konta. O płatnych planach dowiedzą się najpierw osoby z listy mailowej.', // do 15 słów (13); zobowiązanie: lista mailowa pierwsza
+    // Zmiana w index.astro: ctaPrimary prowadzi do #powiadom, ctaSecondary do APP_URL.
+    ctaPrimary: 'Zapisz się', // do 3 słów (2)
+    ctaSecondary: 'Zobacz oferty', // do 3 słów (2)
+  },
+
+  notify: {
+    eyebrow: 'Powiadomienia',
+    title: 'Nowe modele, portale i plany', // razem z accent do 8 słów (8)
+    accent: 'najpierw na maila.',
+    text: 'Jeden mail na ważną zmianę. Napisz w odpowiedzi, jaki model mamy dodać następny.', // do 15 słów (13); zobowiązanie: odpowiedzi są czytane
+    submit: 'Zapisz mnie', // do 3 słów (2)
+    success: 'Gotowe. Napiszemy, gdy dodamy coś ważnego.',
+    // Dwa zdania prawne niżej NIE są do przepisywania bez zmiany polityki
+    // prywatności (art. 13 RODO); zostają dosłownie.
+    legalNoSpam: 'Bez spamu. Bez odsprzedaży listy. Wypiszesz się w każdej chwili, pisząc na kontakt@motoiq.eu.',
+  },
+} as const;

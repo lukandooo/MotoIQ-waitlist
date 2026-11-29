@@ -1,0 +1,19 @@
+---
+// Sylwetki 6 modeli w chipach. Grafiki od Łukasza (wygenerowane w Gemini, bez
+// logotypów), zwektoryzowane potrace i znormalizowane do szerokości 105 j.,
+// więc przy tej samej szerokości zachowują proporcje (SUV wyższy niż sedan).
+// Pliki: public/img/models/<model>.svg. Rysujemy je jako maskę w kolorze tekstu,
+// wyrównaną do dołu, żeby koła wszystkich aut stały na jednej linii.
+interface Props { model: 'golf' | 'passat' | 'a4' | 'octavia' | 'kuga' | 'sportage' }
+const { model } = Astro.props;
+---
+
+<span class="model-icon" style={`--m:url(/img/models/${model}.svg)`} aria-hidden="true"></span>
+
+<style>
+  .model-icon {
+    display: block; flex: none; width: 52px; height: 22px; background: currentColor;
+    -webkit-mask: var(--m) center bottom / contain no-repeat;
+    mask: var(--m) center bottom / contain no-repeat;
+  }
+</style>

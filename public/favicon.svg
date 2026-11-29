@@ -1,19 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- MotoIQ. Rozklad ofert rynku (szare slupki, wysoki srodek = mediana),
-       akcentowy slupek = wyrozniony egzemplarz, ptaszek go zaznacza.
-       Dark-only: strona jedzie wylacznie w motywie ciemnym, wiec favicon
-       tez. Kolory = te same tokeny co reszta systemu (bg-card, border-strong,
-       accent). Ciemny kafel czyta sie na jasnej i ciemnej karcie przegladarki.
-       Uwaga: w komentarzu XML nie moze wystapic podwojny myslnik. -->
-  <rect x="0" y="0" width="32" height="32" rx="6" fill="#0F172A"/>
-  <rect x="2.1"  y="21" width="2.6" height="4"  rx="1" fill="#334155"/>
-  <rect x="6.3"  y="16" width="2.6" height="9"  rx="1" fill="#334155"/>
-  <rect x="10.5" y="11" width="2.6" height="14" rx="1" fill="#334155"/>
-  <rect x="14.7" y="7"  width="2.6" height="18" rx="1" fill="#334155"/>
-  <rect x="18.9" y="11" width="2.6" height="14" rx="1" fill="#334155"/>
-  <rect x="23.1" y="16" width="2.6" height="9"  rx="1" fill="#3B82F6"/>
-  <rect x="27.3" y="21" width="2.6" height="4"  rx="1" fill="#334155"/>
-  <path d="M 22.6 12 L 24.4 14 L 26.2 12"
-        fill="none" stroke="#3B82F6" stroke-width="1.7"
-        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- MotoIQ, system Zmierzch (29.11.2026): to samo słońce w paski co w logo
+       nagłówka, na ciemnym kaflu, który czyta się na jasnej i ciemnej karcie
+       przeglądarki. Plik wspólny dla motoiq.eu i app.motoiq.eu.
+       Uwaga: w komentarzu XML nie może wystąpić podwójny myślnik. -->
+  <defs>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd9a0"/>
+      <stop offset="1" stop-color="#ff7e8a"/>
+    </linearGradient>
+    <mask id="bands" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+      <rect width="32" height="32" fill="#fff"/>
+      <rect y="17.6" width="32" height="1.8" fill="#000"/>
+      <rect y="21.2" width="32" height="2.3" fill="#000"/>
+    </mask>
+    <clipPath id="horizon"><rect width="32" height="25.4"/></clipPath>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="#0e0d14"/>
+  <g clip-path="url(#horizon)">
+    <circle cx="16" cy="17.5" r="11" fill="url(#sun)" mask="url(#bands)"/>
+  </g>
 </svg>
