@@ -40,7 +40,15 @@ const S: Record<Props['model'], Shape> = {
   },
 };
 const s = S[model];
+
+// Sylwetki od Łukasza (wygenerowane, zwektoryzowane potrace, podłoga wycięta):
+// public/img/models/<model>.svg. Gdy plik jest, rysujemy go jako maskę w kolorze
+// tekstu; gdy nie ma, zostaje uproszczony rysunek wyżej.
+const ASSETS: Partial<Record<Props['model'], string>> = { golf: '/img/models/golf.svg' };
+const asset = ASSETS[model];
 ---
+
+{asset ? <span class="model-icon model-asset" style={`--m:url(${asset})`} aria-hidden="true"></span> : (
 
 <svg class="model-icon" viewBox="0 0 120 38" aria-hidden="true" focusable="false">
   <path d={s.body} fill="currentColor" />
@@ -53,7 +61,12 @@ const s = S[model];
     </g>
   ))}
 </svg>
+)}
 
 <style>
   .model-icon { width: 46px; height: 15px; flex: none; }
+  .model-asset {
+    display: block; width: 50px; height: 18px; background: currentColor;
+    -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat;
+  }
 </style>
