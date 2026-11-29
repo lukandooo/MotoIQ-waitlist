@@ -12,9 +12,9 @@ interface Props {
 const {
   title = 'MotoIQ',
   // Długi opis: meta description (SEO), pełne zdanie z Wyceną.
-  description = 'MotoIQ zbiera ogłoszenia z Otomoto i sprzedajemy.pl w jednym miejscu, robi wstępną weryfikację każdej oferty i układa je od najbezpieczniejszej. Sprawdź też realną wartość rynkową konkretnego modelu dzięki Wycenie.',
+  description = 'MotoIQ codziennie przegląda ogłoszenia używanych aut z Otomoto i sprzedajemy.pl. Przy każdej ofercie pokazuje, czy coś budzi wątpliwości i ile auto jest warte. Golf, Passat, A4, Octavia, Kuga i Sportage.',
   // Krótki opis: og/twitter (karta). Mieści się w całości na podglądzie linku.
-  ogDescription = 'Ogłoszenia z wielu portali w jednym miejscu, wstępnie sprawdzone i ułożone od najbezpieczniejszej oferty.',
+  ogDescription = 'Używane auta z Otomoto i sprzedajemy.pl, sprawdzone co noc. Przy każdej ofercie: czy coś budzi wątpliwości i ile auto jest warte.',
   noindex = false,
 } = Astro.props;
 
@@ -33,7 +33,7 @@ const jsonLd = {
       url: `${siteURL}/`,
       email: 'kontakt@motoiq.eu',
       description:
-        'MotoIQ zbiera ogłoszenia z Otomoto i sprzedajemy.pl w jednym miejscu, robi wstępną weryfikację każdej oferty i układa je od najbezpieczniejszej. Oferuje też Wycenę, która na podstawie prawdziwych cen z ogłoszeń mówi, ile dany model jest realnie wart.',
+        'MotoIQ codziennie przegląda ogłoszenia używanych aut z Otomoto i sprzedajemy.pl, robi wstępną weryfikację każdej oferty, układa je od najbezpieczniejszej i przy każdej pokazuje wycenę na tle podobnych aut.',
       image: ogImageURL,
       foundingDate: '2025',
       address: {
@@ -49,7 +49,7 @@ const jsonLd = {
       url: `${siteURL}/`,
       name: 'MotoIQ',
       description:
-        'Ogłoszenia samochodów używanych z Otomoto i sprzedajemy.pl w jednym miejscu, wstępnie zweryfikowane i ułożone od najbezpieczniejszej, oraz wycena oparta na prawdziwych cenach z ogłoszeń.',
+        'Ogłoszenia samochodów używanych z Otomoto i sprzedajemy.pl w jednym miejscu, wstępnie zweryfikowane, ułożone od najbezpieczniejszej i z wyceną na tle podobnych aut.',
       publisher: { '@id': `${siteURL}/#organization` },
       inLanguage: 'pl-PL',
     },
@@ -62,12 +62,12 @@ const jsonLd = {
       operatingSystem: 'Web',
       inLanguage: 'pl-PL',
       description:
-        'MotoIQ zbiera ogłoszenia samochodów używanych z Otomoto i sprzedajemy.pl w jednym miejscu, robi wstępną weryfikację każdej oferty (czerwone flagi, podejrzane dane, kompletność informacji) i układa je od najbezpieczniejszej do najsłabszej. Wartość rynkową liczy zaawansowany, autorski algorytm statystyczny.',
+        'MotoIQ zbiera ogłoszenia samochodów używanych z Otomoto i sprzedajemy.pl w jednym miejscu, robi wstępną weryfikację każdej oferty (czerwone flagi, podejrzane dane, kompletność informacji) i układa je od najbezpieczniejszej. Przy każdej ofercie pokazuje wycenę na tle podobnych aut.',
       featureList: [
         'Ogłoszenia z wielu portali w jednym miejscu',
         'Wstępna weryfikacja każdej oferty: czerwone flagi, podejrzane dane, kompletność informacji',
         'Lista ofert ułożona od najbezpieczniejszej do najsłabszej',
-        'Wartość rynkowa liczona zaawansowanym, autorskim algorytmem statystycznym',
+        'Wycena każdej oferty na tle podobnych aut',
         'Filtry po marce, modelu, nadwoziu, roczniku, przebiegu i cenie',
       ],
       publisher: { '@id': `${siteURL}/#organization` },
@@ -103,11 +103,11 @@ const jsonLd = {
     <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={ogImageURL} />
 
-    <meta name="theme-color" content="#020617" />
+    <meta name="theme-color" content="#0e0d14" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Czcionki z /fonts (global.css), bez Google Fonts: polityka prywatności, sekcja 8. -->
-    <link rel="preload" href="/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <title>{title}</title>
 

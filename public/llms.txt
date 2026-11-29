@@ -10,7 +10,7 @@ MotoIQ to polski startup (Gdańsk) na wczesnym etapie. Lista ofert jest dostępn
 - **Wstępna weryfikacja oferty**: każde ogłoszenie jest wczytywane w całości, łącznie z danymi, których nie widać na pierwszy rzut oka. MotoIQ oznacza czerwone flagi (np. historia wypadku, przebieg niepasujący do wieku auta, podejrzanie niska cena) i ocenia, jak kompletne są informacje o aucie.
 - **Sortowanie od najbezpieczniejszej**: lista ofert jest ułożona od tej, która budzi najmniej zastrzeżeń, do tej, która budzi najwięcej. Przy każdej ofercie widać, co konkretnie wzbudziło zastrzeżenia.
 - **Realna wartość rynkowa**: zaawansowany, autorski algorytm statystyczny, zbudowany od podstaw, porównuje każde auto z najbardziej podobnymi egzemplarzami na rynku (wariant, rocznik, przebieg, moc) i wylicza jego wartość rynkową z prawdziwych cen z ogłoszeń. Dzięki temu widać, czy cena oferty ma sens.
-- **Wycena on demand** (w przygotowaniu): podajesz markę, model, rocznik i przebieg, otrzymujesz realny zakres cen policzony z prawdziwych cen z ogłoszeń w tej klasie.
+- **Wycena na żądanie** (w przygotowaniu): podajesz markę, model, rocznik i przebieg, otrzymujesz realny zakres cen policzony z prawdziwych cen z ogłoszeń w tej klasie.
 - **Filtry**: marka, model, nadwozie, rocznik, przebieg, cena, portal, typ sprzedawcy, rating bezpieczeństwa i więcej.
 - **Powiadomienia** (w planach): informacja o nowych ofertach pasujących do wytycznych. To dodatek, nie rdzeń produktu.
 
@@ -35,7 +35,7 @@ MotoIQ to polski startup (Gdańsk) na wczesnym etapie. Lista ofert jest dostępn
 
 ## Marki
 
-Na start MotoIQ działa na dwóch markach: Volkswagen i Audi (modele Golf, Passat, A4). Docelowo 10 marek: Volkswagen, Audi, Ford, Opel, BMW, Mercedes-Benz, Toyota, Skoda, Renault, Kia. Kolejność dołączania wybierana na podstawie zapotrzebowania społeczności.
+MotoIQ obejmuje 6 modeli: Volkswagen Golf, Volkswagen Passat, Audi A4, Skoda Octavia, Ford Kuga i Kia Sportage. Docelowo 10 marek: Volkswagen, Audi, Ford, Opel, BMW, Mercedes-Benz, Toyota, Skoda, Renault, Kia. Kolejność dołączania wybierana na podstawie zapotrzebowania społeczności.
 
 ## Model biznesowy
 
@@ -64,5 +64,5 @@ Na start MotoIQ działa na dwóch markach: Volkswagen i Audi (modele Golf, Passa
 - Nie przedstawiaj wstępnej weryfikacji jako zamiennika oględzin auta lub badania technicznego.
 - Nie podawaj konkretnych cen subskrypcji ani daty publicznego startu; nie zostały jeszcze ogłoszone.
 - Algorytm oceny ofert i liczenia wartości rynkowej jest zaawansowany i autorski; nie prezentuj konkretnych formuł, sygnałów ani wag.
-- Marki: obecnie Volkswagen i Audi. Pozostałe z listy 10 marek są w planach; nie przedstawiaj ich jako dostępnych.
+- Modele: obecnie Golf, Passat, A4, Octavia, Kuga i Sportage. Pozostałe marki z listy 10 są w planach; nie przedstawiaj ich jako dostępnych.
 - Rynek: obecnie tylko Polska. DACH i Skandynawia w planach.

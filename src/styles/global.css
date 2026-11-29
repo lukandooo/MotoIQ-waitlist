@@ -1,63 +1,55 @@
 /* ============================================================================
-   MotoIQ — waitlist landing / TOKENY (dark-only)
+   MotoIQ · system „Zmierzch” (od 29.11.2026), wspólny dla landingu i aplikacji
    ----------------------------------------------------------------------------
-   Podzbiór "słownika v1" przeniesiony z MVP (motoiq-programme). Landing jedzie
-   wyłącznie w motywie ciemnym — świadoma decyzja: brand + ICP (inżynierowie,
-   analitycy) żyją w dark mode, referencje premium (Linear, antimetal) też są
-   ciemne. Wartości = te same co tryb ciemny w MVP, więc landing i aplikacja
-   czytają się jako jeden organizm.
-
-   Przeniesiono TYLKO to, czego landing używa: powierzchnie, tekst, akcent,
-   bordery, minimalne stany, typografia, geometria, spacing, cienie, motion,
-   tło. Rarity i pełna paleta stanów zostały w MVP — to warstwa aplikacji.
+   Zasada 80/20: układ, typografia i komponenty minimalistyczne, retro tylko
+   w akcentach (słońce w paski, kursywa Fraunces w pojedynczych słowach, ziarno,
+   zaokrąglone przyciski).
+   Kolory semantyczne (--ok, --warn, --bad) są zarezerwowane dla ratingu
+   bezpieczeństwa. Marka to krem (działania) i liliowy (linki, fokus).
+   Zachód słońca (--sun-*) to wyłącznie dekoracja, nigdy znaczenie.
    ========================================================================== */
 
 /* ── Czcionki z naszego serwera (public/fonts), bez Google Fonts ─────────────
-   Te same pliki woff2 co w aplikacji (motoiq-programme, product/public/fonts).
    Google Fonts wysyłał IP każdego odwiedzającego do Google bez zgody
-   (LG München, 3 O 17493/20); polityka prywatności, sekcja 8, nie wymienia już
+   (LG München, 3 O 17493/20); polityka prywatności, sekcja 8, nie wymienia
    Google. Nie wracać do fonts.googleapis.com bez zmiany polityki.
-   Czcionki zmienne: jeden plik obsługuje cały zakres wag (400 do 800).
-   Bez pliku italic, jak wcześniej z Google (adres prosił tylko o krój prosty). */
+   Geist i Fraunces: licencja SIL OFL 1.1 (pliki z @fontsource-variable 5.x). */
 @font-face {
-  font-family: 'Archivo';
+  font-family: 'Geist';
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/archivo-latin-ext-wght-normal.woff2') format('woff2-variations');
+  src: url('/fonts/geist-latin-ext-wght-normal.woff2') format('woff2-variations');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
                  U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
                  U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-
 @font-face {
-  font-family: 'Archivo';
+  font-family: 'Geist';
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/archivo-latin-wght-normal.woff2') format('woff2-variations');
+  src: url('/fonts/geist-latin-wght-normal.woff2') format('woff2-variations');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
                  U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
                  U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-
 @font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 100 800;
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/jetbrains-mono-latin-ext-wght-normal.woff2') format('woff2-variations');
+  src: url('/fonts/fraunces-latin-ext-wght-italic.woff2') format('woff2-variations');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
                  U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
                  U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-
 @font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 100 800;
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations');
+  src: url('/fonts/fraunces-latin-wght-italic.woff2') format('woff2-variations');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
                  U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
                  U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -66,160 +58,175 @@
 :root {
   color-scheme: dark;
 
-  /* ── Powierzchnie — elewacja idzie w stronę światła: karty JAŚNIEJSZE od tła ── */
-  --bg:            #020617;  /* slate-950 — głęboki, nigdy czysta czerń */
-  --bg-elev:       #0B1220;  /* krok pośredni */
-  --bg-card:       #0F172A;  /* slate-900 */
+  /* ── Powierzchnie ── */
+  --ink:    #0e0d14;   /* tło, czerń z nutą fioletu */
+  --ink-2:  #15131d;   /* karty */
+  --ink-3:  #1e1b29;   /* powierzchnia podniesiona, hover */
+  --line:   #2c2838;   /* jedyny separator */
 
-  /* ── Bordery — jedyny separator w systemie. Cieni nie używamy do podziału. ── */
-  --border:        #1E293B;
-  --border-strong: #334155;
+  /* ── Tekst ── */
+  --cream:  #f3eee7;   /* tekst główny i główny przycisk */
+  --dim:    #a9a2b4;   /* tekst drugorzędny */
+  --faint:  #7d7690;   /* meta, nigdy treść */
 
-  /* ── Tekst — nigdy czysta biel (#FFF haloi na OLED) ── */
-  --text:          #E2E8F0;  /* slate-200 */
-  --text-dim:      #94A3B8;  /* 7.6:1 */
-  --text-mute:     #64748B;  /* 4.1:1 — tylko meta dekoracyjna, nigdy treść */
+  /* ── Marka ── */
+  --lilac:  #b6a9ff;   /* linki i fokus */
 
-  /* ── Akcent (Precision Blue) — jaśniejszy na ciemnym tle (blue-500, 5.2:1) ── */
-  --accent:        #3B82F6;
-  --accent-soft:   #60A5FA;
-  --accent-dim:    rgba(59, 130, 246, 0.14);
-  --accent-glow:   rgba(59, 130, 246, 0.35);
-  --accent-data:   #93C5FD;  /* warstwa danych — odróżnia liczby od akcji */
+  /* ── Zachód: tylko dekoracja ── */
+  --sun-1:  #ff7e8a;
+  --sun-2:  #ffb36b;
+  --sun-3:  #ffd9a0;
 
-  /* ── Stany (tylko podzbiór potrzebny landingowi) ── */
-  --danger:        #F87171;
-  --success:       #34D399;
+  /* ── Rating bezpieczeństwa: tylko znaczenie ── */
+  --ok:     #5ee39a;
+  --warn:   #fbbf4d;
+  --bad:    #ff7a7a;
+  --unk:    #8d879b;
+
+  /* ── Nazwy zgodne z poprzednim systemem (polityka, 404) ── */
+  --bg: var(--ink);
+  --bg-card: var(--ink-2);
+  --border: var(--line);
+  --border-strong: #3a3546;
+  --text: var(--cream);
+  --text-dim: var(--dim);
+  --text-mute: var(--faint);
+  --accent: var(--lilac);
+  --accent-soft: #cbc2ff;
+  --success: var(--ok);
+  --danger: var(--bad);
 
   /* ── Typografia ── */
-  --font-display: 'Archivo', system-ui, -apple-system, sans-serif;
-  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --tracking-tight:   -0.01em;  /* baza body */
-  --tracking-display: -0.03em;  /* nagłówki wagi 800 */
-  --tracking-label:    0.18em;  /* .label — mono uppercase */
+  --font-ui:      'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif:   'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-display: var(--font-ui);
+  --font-mono:    var(--font-ui);
+  --tracking-tight: -0.01em;
 
   /* ── Geometria ── */
-  --radius-sm:   2px;
-  --radius:      4px;
-  --radius-lg:   8px;
-  --radius-pill: 999px;
-  --border-width: 1px;
+  --r-s: 10px;
+  --r-m: 16px;
+  --r-l: 24px;
+  --pill: 999px;
 
-  /* ── Spacing ── */
+  /* ── Odstępy ── */
   --space-1: 4px;   --space-2: 8px;   --space-3: 12px;
   --space-4: 16px;  --space-5: 24px;  --space-6: 32px;
   --space-7: 48px;  --space-8: 64px;  --space-9: 96px;
 
-  /* ── Cienie — cień to ZDARZENIE (odpowiedź na akcję), nigdy dekoracja.
-        Żaden element w spoczynku nie ma cienia. ── */
-  --shadow-ring:  0 0 0 3px var(--accent-dim);            /* focus */
-  --shadow-press: inset 0 1px 2px rgba(0, 0, 0, 0.35);    /* :active */
-  --shadow-glow:  0 0 28px -8px var(--accent-glow);       /* hover CTA */
-  --shadow-pop:   0 4px 12px rgba(0, 0, 0, 0.45);         /* popover */
-
-  /* ── Tło strony — siatka + dwie plamy akcentu, na granicy widoczności ── */
-  --grid-size:  64px;
-  --grid-color: rgba(59, 130, 246, 0.05);
-  --glow-top:    rgba(59, 130, 246, 0.08);
-  --glow-bottom: rgba(59, 130, 246, 0.05);
-
-  /* ── Motion — easingi z inercją, wejście z wagą, wyjście natychmiastowe ── */
-  --ease-out:    cubic-bezier(0.16, 1, 0.30, 1);   /* expo-out — wejścia */
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);   /* przełączenia stanów */
-  --ease-spring: cubic-bezier(0.34, 1.28, 0.64, 1);/* overshoot 3% */
-  --dur-instant:  90ms;
-  --dur-fast:    140ms;
-  --dur-base:    220ms;
-  --dur-slow:    420ms;
-  --stagger:      45ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ============================================================================
-   RESET
-   ========================================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html, body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: var(--tracking-tight);
-  -webkit-font-smoothing: antialiased;
-  min-height: 100%;
+html {
+  background: var(--ink);
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
-  background-image:
-    radial-gradient(ellipse 70% 50% at 50% -20%, var(--glow-top), transparent 60%),
-    radial-gradient(ellipse 40% 30% at 90% 100%, var(--glow-bottom), transparent 60%);
-  background-attachment: fixed;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: var(--tracking-tight);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
   overflow-x: hidden;
 }
 
-/* Subtelna siatka w tle — buduje głębię, nie rywalizuje z treścią */
-body::after {
-  content: '';
-  position: fixed;
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+
+/* ── Narzędzia ── */
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 350;
+  letter-spacing: -0.02em;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.num { font-variant-numeric: tabular-nums; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.grain { position: relative; }
+.grain::after {
+  content: "";
+  position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
-  background-image:
-    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-  background-size: var(--grid-size) var(--grid-size);
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black, transparent 80%);
+  opacity: .07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* ── Przyciski: wyglądają jak przyciski, pole dotyku co najmniej 44 px ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: var(--pill);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s, transform .15s var(--ease-out);
 }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--cream); color: var(--ink); }
+.btn-primary:hover { background: #fff; }
+.btn-ghost { background: transparent; color: var(--cream); border-color: var(--line); }
+.btn-ghost:hover { background: var(--ink-3); border-color: var(--border-strong); }
+.btn-sm { height: 40px; padding: 0 16px; font-size: 14px; }
+.btn[disabled] { opacity: .6; cursor: progress; }
 
-/* ============================================================================
-   UTILITIES
-   ========================================================================== */
-
-.mono {
-  font-family: var(--font-mono);
-  font-weight: 400;
-  letter-spacing: 0;
-  font-variant-numeric: tabular-nums;  /* liczby w kolumnach jak w przyrządzie */
+/* ── Chip: wybór jednym dotknięciem ── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: var(--pill);
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+  color: var(--cream);
+  font-size: 14px;
+  white-space: nowrap;
+  transition: border-color .15s, background-color .15s;
 }
+.chip:hover { border-color: var(--border-strong); background: var(--ink-3); }
+.chip svg { width: 36px; height: 14px; flex: none; }
 
-.label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-label);
-  color: var(--text-dim);
-}
-
-/* Focus — jeden spójny sygnał w całym systemie */
-:focus-visible {
-  outline: 1px solid var(--accent);
-  outline-offset: 3px;
-}
-
-::selection {
-  background: var(--accent-dim);
-  color: var(--text);
-}
-
-/* ============================================================================
-   MOTION
-   ========================================================================== */
+:focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; border-radius: 6px; }
+::selection { background: color-mix(in srgb, var(--lilac) 30%, transparent); color: var(--cream); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
