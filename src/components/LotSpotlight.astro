@@ -13,9 +13,10 @@ const W = 1800;
 const H = 1170;
 const PIN = 92; // wysokość pinezki nad dachem
 const CARS = [
-  { id: 'safe', tone: 'ok', label: landing.how.markers.safe, c: [790, 252], roof: 214 },
-  { id: 'deal', tone: 'ok', label: landing.how.markers.deal, c: [989, 602], roof: 566 },
-  { id: 'risk', tone: 'bad', label: landing.how.markers.risk, c: [1404, 482], roof: 452, left: true },
+  // c: środek auta, a: obrót pierścienia (auta w prawym rzędzie stoją przodem w drugą stronę)
+  { id: 'safe', tone: 'ok', label: landing.how.markers.safe, c: [790, 252], roof: 214, rx: 82, ry: 44, a: 28 },
+  { id: 'deal', tone: 'ok', label: landing.how.markers.deal, c: [989, 602], roof: 566, rx: 82, ry: 44, a: 28 },
+  { id: 'risk', tone: 'bad', label: landing.how.markers.risk, c: [1410, 482], roof: 442, rx: 94, ry: 49, a: -22, left: true },
 ];
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
 ---
@@ -35,14 +36,14 @@ const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
       <mask id="lot-holes" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
         <rect width={W} height={H} fill="#fff" />
         {CARS.map((k) => (
-          <ellipse cx={k.c[0]} cy={k.c[1]} rx="104" ry="66" fill="#000" filter="url(#lot-soft)" transform={`rotate(28 ${k.c[0]} ${k.c[1]})`} />
+          <ellipse cx={k.c[0]} cy={k.c[1]} rx={k.rx + 22} ry={k.ry + 22} fill="#000" filter="url(#lot-soft)" transform={`rotate(${k.a} ${k.c[0]} ${k.c[1]})`} />
         ))}
       </mask>
     </defs>
     <rect class="lot-dim" width={W} height={H} fill="#07060c" mask="url(#lot-holes)" />
     {CARS.map((k) => (
       <g class={`lot-mark tone-${k.tone}`}>
-        <ellipse class="lot-halo" cx={k.c[0]} cy={k.c[1] + 10} rx="82" ry="44" transform={`rotate(28 ${k.c[0]} ${k.c[1] + 10})`} filter="url(#lot-glow)" />
+        <ellipse class="lot-halo" cx={k.c[0]} cy={k.c[1] + (k.a > 0 ? 10 : 0)} rx={k.rx} ry={k.ry} transform={`rotate(${k.a} ${k.c[0]} ${k.c[1] + (k.a > 0 ? 10 : 0)})`} filter="url(#lot-glow)" />
         <line class="lot-stem" x1={k.c[0]} y1={k.roof} x2={k.c[0]} y2={k.roof - PIN} />
       </g>
     ))}
