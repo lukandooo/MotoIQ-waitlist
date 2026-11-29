@@ -28,18 +28,25 @@ export const landing = {
     ctaPrimary: 'Zobacz oferty', // do 3 słów
     ctaSecondary: 'Jak to działa', // do 3 słów
     modelsHint: 'Albo zacznij od swojego modelu', // do 6 słów
+    madeIn: 'Polski produkt', // plakietka z flagą obok licznika, do 3 słów
+  },
+
+  footer: {
+    madeIn: 'Zrobione w Gdańsku', // przy fladze w stopce, do 4 słów
   },
 
   how: {
     eyebrow: 'Jak to działa', // do 3 słów
     title: 'Z prawie 19 tysięcy ofert zostaje kilka,', // razem z accent do 14 słów
     accent: 'którym warto się przyjrzeć.',
-    // Etykiety na ilustracji placu (do 4 słów każda). Kolory są stałe:
-    // dwie zielone (bez zastrzeżeń), jedna bursztynowa (zastrzeżenia).
+    // Etykiety na ilustracji placu (do 4 słów każda). Kolory są stałe i znaczą
+    // to samo co w aplikacji: dwie zielone (bez zastrzeżeń), jedna czerwona
+    // (podwyższone ryzyko). Czerwony = „podwyższone ryzyko”, nie „zastrzeżenia”
+    // (te w aplikacji są pomarańczowe), więc etykieta risk musi o tym mówić.
     markers: {
       safe: 'Bez zastrzeżeń',
       deal: '13 400 zł taniej niż podobne',
-      warn: 'Są zastrzeżenia',
+      risk: 'Podwyższone ryzyko',
     },
     hint: 'Przewiń albo dotknij, żeby zobaczyć, co wyłapujemy', // do 9 słów
     steps: [

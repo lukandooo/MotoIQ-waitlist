@@ -1,10 +1,12 @@
 ---
 import { APP_URL } from '../lib/links';
+import { landing } from '../content/landing';
 ---
 
 <footer class="foot">
   <div class="wrap foot-in">
     <span class="foot-brand">MotoIQ</span>
+    <span class="foot-made"><span class="flag" aria-hidden="true"></span>{landing.footer.madeIn}</span>
     <a href={APP_URL}>Oferty</a>
     <a href="/#jak">Jak to działa</a>
     <a href="/#cennik">Cennik</a>
@@ -21,6 +23,7 @@ import { APP_URL } from '../lib/links';
   .foot a { padding: 6px 0; }
   .foot a:hover { color: var(--cream); }
   .foot-brand { color: var(--cream); font-weight: 650; }
+  .foot-made { display: inline-flex; align-items: center; gap: 8px; }
   .sp { flex: 1; }
   @media (max-width: 760px) { .sp { flex-basis: 100%; height: 0; } }
 </style>

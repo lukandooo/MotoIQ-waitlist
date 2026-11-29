@@ -126,3 +126,5 @@ h1, h2, h3 { text-wrap: balance; letter-spacing: -0.03em; }
 
 .model-chip { padding-left: 12px; }
 .hero .btn-ghost { background: color-mix(in srgb, var(--ink) 70%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.made { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--dim); }

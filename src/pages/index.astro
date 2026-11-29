@@ -35,7 +35,10 @@ const FEATURE_ICONS = [
   <main>
     <section class="hero grain" data-hero>
       <div class="wrap hero-text">
-        <p class="live"><span class="dot" aria-hidden="true"></span>{t.hero.badge}</p>
+        <div class="badges">
+          <p class="live"><span class="dot" aria-hidden="true"></span>{t.hero.badge}</p>
+          <p class="made"><span class="flag" aria-hidden="true"></span>{t.hero.madeIn}</p>
+        </div>
         <h1>{t.hero.title} <span class="serif">{t.hero.accent}</span></h1>
         <p class="lede">{t.hero.lede}</p>
         <div class="actions">
