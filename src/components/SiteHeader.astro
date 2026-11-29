@@ -91,3 +91,14 @@ import { APP_URL } from '../lib/links';
     .top-in { gap: 10px; }
   }
 </style>
+
+<script is:inline>
+  // Menu na telefonie: zamknij po wyborze linku, bo kotwice na tej samej
+  // stronie nie przeładowują strony i <details> zostałby otwarty.
+  document.querySelectorAll('.menu-panel a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var d = a.closest('details');
+      if (d) d.open = false;
+    });
+  });
+</script>

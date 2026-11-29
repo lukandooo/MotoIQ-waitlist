@@ -220,7 +220,9 @@ button, input { font: inherit; color: inherit; }
 .chip:hover { border-color: var(--border-strong); background: var(--ink-3); }
 .chip svg { width: 36px; height: 14px; flex: none; }
 
-:focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; }
+/* Elementy bez własnego zaokrąglenia dostają łagodny róg; pigułki zostają pigułkami. */
+a:not(.btn):not(.chip):focus-visible { border-radius: 6px; }
 ::selection { background: color-mix(in srgb, var(--lilac) 30%, transparent); color: var(--cream); }
 
 @media (prefers-reduced-motion: reduce) {
