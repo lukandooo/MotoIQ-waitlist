@@ -26,7 +26,7 @@ export const landing = {
   },
 
   hero: {
-    badge: 'Bez ofert sponsorowanych. Ponad 18 000 aut', // do 45 znaków (42); liczba aktywnych ofert zaokrąglona w dół
+    badge: 'Bez ofert sponsorowanych. Ponad 18 000 ofert', // do 45 znaków (44); liczba aktywnych ofert zaokrąglona w dół
     title: 'Używane auto bez', // razem z accent do 6 słów (4)
     accent: 'zgadywania.',
     lede: 'Nie sprzedajemy aut i nie bierzemy pieniędzy od sprzedających. Przy każdej ofercie z Otomoto i sprzedajemy.pl piszemy, co budzi wątpliwości.', // do 25 słów (20)
