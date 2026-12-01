@@ -187,7 +187,7 @@ const FEATURE_ICONS = [
           msg.textContent = form.dataset.success;
           msg.classList.add('msg-ok');
           // Pomiar: zapis do listy (bez danych z formularza, tylko źródło).
-          if (window.miqTrack) window.miqTrack('signup_submitted', { src: payload.src || 'direct' });
+          if (window.miqTrack) window.miqTrack(window.miqEv.signup, { src: /^[a-z0-9_-]{1,20}$/.test(payload.src || '') ? payload.src : (payload.src ? 'other' : 'direct') });
           form.reset();
         } catch (err) {
           msg.textContent = (err && err.message) || 'Spróbuj jeszcze raz.';

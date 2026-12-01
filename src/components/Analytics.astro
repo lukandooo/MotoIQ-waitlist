@@ -37,6 +37,7 @@ const cfg = { app: APP_URL, ev: EV };
   (function () {
     // Wysyłka zdarzenia; bez klucza (brak window.posthog) nic się nie dzieje.
     // sendBeacon, bo kliknięcie w link od razu opuszcza stronę.
+    window.miqEv = cfg.ev;
     window.miqTrack = function (name, props) {
       if (!window.posthog || !window.posthog.capture) return;
       try { window.posthog.capture(name, props || {}, { transport: 'sendBeacon' }); } catch (e) {}
