@@ -28,5 +28,16 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   const response = await next();
   if (preview) response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  // Nagłówki bezpieczeństwa (przegląd 1.12.2026, D1): strona z formularzem
+  // nie może być osadzana w ramce. HSTS na start tydzień, potem rok.
+  // Bez pełnego CSP: strona ma skrypty inline i PostHog; frame-ancestors
+  // wystarcza na ramki.
+  const h = response.headers;
+  h.set('Content-Security-Policy', "frame-ancestors 'none'");
+  h.set('X-Frame-Options', 'DENY');
+  h.set('X-Content-Type-Options', 'nosniff');
+  h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  if (!preview) h.set('Strict-Transport-Security', 'max-age=604800');
   return response;
 });
