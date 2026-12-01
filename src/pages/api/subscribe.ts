@@ -8,8 +8,21 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // przychodzi z adresu strony (?src=), więc tylko krótkie [a-z0-9_]; wszystko
 // inne to zwykły zapis z landingu.
 const SOURCE_RE = /^[a-z0-9_]{1,40}$/;
+// Zapis przyjmujemy tylko z naszej strony (przegląd bezpieczeństwa 1.12.2026):
+// przeglądarka zawsze wysyła Origin przy POST z fetch, a obca strona nie może
+// go podrobić. Bez Content-Type JSON obca strona mogłaby wysłać zapis zwykłym
+// formularzem albo fetch z text/plain, bez preflight.
+const ALLOWED_ORIGINS = new Set(['https://motoiq.eu', 'https://www.motoiq.eu']);
+
+export function requestAllowed(origin: string | null, contentType: string | null): boolean {
+  if (!origin || !ALLOWED_ORIGINS.has(origin)) return false;
+  return (contentType ?? '').toLowerCase().split(';')[0].trim() === 'application/json';
+}
 
 export const POST: APIRoute = async ({ request, locals }) => {
+  if (!requestAllowed(request.headers.get('origin'), request.headers.get('content-type'))) {
+    return json({ error: 'Nieprawidłowe żądanie.' }, 403);
+  }
   try {
     const body = await request.json().catch(() => null);
     if (!body) return json({ error: 'Nieprawidłowe dane.' }, 400);
@@ -60,8 +73,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
       });
 
     if (error) {
+      // Ten sam wynik co przy nowym zapisie: odpowiedź nie zdradza, czy adres
+      // już był na liście.
       if (error.code === '23505') {
-        return json({ ok: true, already: true }, 200);
+        return json({ ok: true }, 200);
       }
       console.error(error);
       return json({ error: 'Nie udało się zapisać. Spróbuj za chwilę.' }, 500);
