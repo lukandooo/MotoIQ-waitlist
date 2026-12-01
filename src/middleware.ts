@@ -19,6 +19,15 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   const preview = isPreviewHost(host);
 
+  // http → https (przegląd 1.12.2026): formularz przyjmuje zapis tylko
+  // z Origin https://motoiq.eu, więc strona nie może działać po http.
+  // Cloudflare „Always Use HTTPS” robi to samo wcześniej; to jest zabezpieczenie.
+  if (!preview && context.url.protocol === 'http:' && !host.startsWith('localhost') && !host.startsWith('127.0.0.1')) {
+    const url = new URL(context.request.url);
+    url.protocol = 'https:';
+    return Response.redirect(url.toString(), 301);
+  }
+
   if (preview && context.url.pathname.startsWith('/api/')) {
     return new Response(
       JSON.stringify({ error: 'To jest podgląd. Formularz działa tylko na motoiq.eu.' }),
