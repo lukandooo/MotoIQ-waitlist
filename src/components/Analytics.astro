@@ -5,7 +5,8 @@
 // 1. Skrypt PostHog ładuje się tylko, gdy jest PUBLIC_POSTHOG_KEY
 //    (src/lib/analytics.ts). Konfiguracja: cookieless_mode 'always' (nic nie
 //    trafia do ciasteczek ani pamięci przeglądarki), person_profiles 'never',
-//    bez autocapture kliknięć, bez nagrań sesji i ankiet.
+//    bez autocapture kliknięć, dead clicks, map cieplnych, web vitals,
+//    nagrań sesji i ankiet.
 // 2. Parametry utm_* z adresu landingu są dopisywane do linków do
 //    app.motoiq.eu, żeby aplikacja wiedziała, z jakiej kampanii przyszedł gość.
 //    To działa także bez klucza (samo przepisanie linków, bez wysyłki danych).
@@ -25,6 +26,11 @@ const cfg = { app: APP_URL, ev: EV };
       cookieless_mode: 'always',
       person_profiles: 'never',
       autocapture: false,
+      // Bez dodatków włączanych z panelu PostHog (kod wygrywa z ustawieniem projektu):
+      // dead clicks, mapy cieplne, web vitals i czasy sieci. Polityka ich nie opisuje.
+      capture_dead_clicks: false,
+      capture_heatmaps: false,
+      capture_performance: false,
       capture_pageview: true,
       capture_pageleave: true,
       disable_session_recording: true,
