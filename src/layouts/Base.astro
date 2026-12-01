@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { landing } from '../content/landing';
+import Analytics from '../components/Analytics.astro';
 
 interface Props {
   title?: string;
@@ -115,6 +116,9 @@ const jsonLd = {
     <title>{title}</title>
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Pomiar bez ciasteczek i UTM do aplikacji (docs/metrics.md w motoiq-programme). -->
+    <Analytics />
 
   </head>
   <body>

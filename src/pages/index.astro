@@ -33,7 +33,7 @@ const FEATURE_ICONS = [
   <SiteHeader />
 
   <main>
-    <section class="hero grain" data-hero>
+    <section class="hero grain" data-hero data-place="hero">
       <div class="wrap hero-text">
         <div class="badges">
           <p class="live"><span class="dot" aria-hidden="true"></span>{t.hero.badge}</p>
@@ -49,7 +49,7 @@ const FEATURE_ICONS = [
       <div class="scene"><HeroScene /></div>
     </section>
 
-    <section class="models-sec" aria-labelledby="models-hint">
+    <section class="models-sec" aria-labelledby="models-hint" data-place="models">
       <div class="wrap models">
         <p class="models-hint" id="models-hint">{t.hero.modelsHint}</p>
         <ul class="models-row" aria-labelledby="models-hint">
@@ -73,7 +73,7 @@ const FEATURE_ICONS = [
       </ol>
     </section>
 
-    <section class="wrap show" aria-labelledby="show-title">
+    <section class="wrap show" aria-labelledby="show-title" data-place="show">
       <div class="show-text">
         <p class="eyebrow">{t.show.eyebrow}</p>
         <h2 id="show-title">{t.show.title}</h2>
@@ -92,7 +92,7 @@ const FEATURE_ICONS = [
       <PhoneMock />
     </section>
 
-    <section class="wrap price" id="cennik" aria-labelledby="cennik-title">
+    <section class="wrap price" id="cennik" aria-labelledby="cennik-title" data-place="price">
       <div class="price-card">
         <div>
           <p class="eyebrow">{t.price.eyebrow}</p>
@@ -186,6 +186,8 @@ const FEATURE_ICONS = [
           if (!res.ok) throw new Error(json.error || 'Coś poszło nie tak.');
           msg.textContent = form.dataset.success;
           msg.classList.add('msg-ok');
+          // Pomiar: zapis do listy (bez danych z formularza, tylko źródło).
+          if (window.miqTrack) window.miqTrack(window.miqEv.signup, { src: /^[a-z0-9_-]{1,20}$/.test(payload.src || '') ? payload.src : (payload.src ? 'other' : 'direct') });
           form.reset();
         } catch (err) {
           msg.textContent = (err && err.message) || 'Spróbuj jeszcze raz.';
