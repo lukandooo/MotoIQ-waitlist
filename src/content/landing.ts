@@ -18,7 +18,7 @@
 
 export const landing = {
   meta: {
-    title: 'MotoIQ · używane auto bez zgadywania', // do 60 znaków (36)
+    title: 'Używane auta z oceną ryzyka · MotoIQ', // do 60 znaków (36); decyzja 16.12.2026, ten sam co lista w aplikacji
     // NOWE pola: dziś te teksty są wpisane na sztywno w src/layouts/Base.astro.
     // Base.astro musi zacząć je czytać stąd (osobna, drobna zmiana w kodzie).
     description: 'Ponad 17 000 ofert używanych aut z Otomoto i sprzedajemy.pl. Przy każdej piszemy, co budzi wątpliwości. Golf, Passat, A4, Octavia, Kuga, Sportage.', // około 150 znaków (146), wyszukiwarki
@@ -42,14 +42,17 @@ export const landing = {
     madeIn: 'Zrobione w Gdańsku', // przy fladze w stopce, do 4 słów (3)
   },
 
-  // Sekcja z bieżącymi ofertami z góry listy aplikacji (16.12.2026). Teksty
-  // robocze do akceptacji Łukasza.
+  // Sekcja z wybranymi ofertami z listy aplikacji (16.12.2026). Karty spełniają
+  // reguły z motoiq-programme product/src/lib/featured.ts (auto z Polski albo
+  // zarejestrowane w PL, zweryfikowane na Otomoto, bez usterek i poważnych szkód
+  // w opisie, przebieg do 20 tys. km na rok, cena 5 do 20% poniżej podobnych).
+  // Nagłówek z decyzji 16.12; ostatecznie teksty zatwierdza Łukasz.
   offers: {
     eyebrow: 'Oferty dziś', // do 3 słów
-    title: 'Tak wygląda', // razem z accent do 6 słów
-    accent: 'góra listy.',
-    text: 'Cztery oferty, które nasza ocena stawia dziś najwyżej. Po jednej z modelu.', // do 15 słów
-    below: 'poniżej podobnych', // po liczbie procent: „24% poniżej podobnych”
+    title: 'Wybrane oferty', // razem z accent do 6 słów
+    accent: 'z dzisiejszej listy.',
+    text: 'Auta z Polski, bez usterek w opisie, z rozsądnym przebiegiem, 5 do 20% poniżej podobnych.', // do 15 słów (15)
+    below: 'poniżej podobnych', // po liczbie procent: „18% poniżej podobnych”
     cta: 'Zobacz wszystkie oferty', // do 4 słów
     fallback: 'Nie udało się wczytać ofert. Pełna lista jest w aplikacji.',
   },

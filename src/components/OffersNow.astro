@@ -1,9 +1,10 @@
 ---
-// „Oferty dziś”: 4 karty z góry listy aplikacji (decyzja Łukasza 16.12.2026).
+// „Wybrane oferty z dzisiejszej listy”: 2 do 4 kart (decyzje Łukasza 16.12.2026).
 //
 // Dane: GET https://app.motoiq.eu/api/polecane.json (motoiq-programme,
 // product/src/pages/api/polecane.json.ts): te same oferty i ta sama kolejność
-// co lista gościa, tylko dane auta i oceny (bez sprzedawcy, opisu, zdjęć
+// co lista gościa, zawężone regułami kart (featured.ts w motoiq-programme),
+// tylko dane auta i oceny (bez sprzedawcy, opisu, zdjęć
 // i linku do portalu), pamięć nginx 10 min, CORS tylko dla motoiq.eu.
 //
 // Karty wczytuje przeglądarka po załadowaniu strony, nie serwer landingu:
@@ -103,7 +104,8 @@ const cfg = { feed: FEATURED_URL, app: APP_URL, below: t.below };
         list.appendChild(li);
       });
       list.removeAttribute('aria-busy');
-      if (!list.children.length) fail();
+      // Mniej niż 2 karty: zamiast sekcji z jedną kartą zdanie i przycisk.
+      if (list.children.length < 2) fail();
     }
     function load() {
       var ctrl = 'AbortController' in window ? new AbortController() : null;
