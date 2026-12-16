@@ -137,7 +137,7 @@ h1, h2, h3 { text-wrap: balance; letter-spacing: -0.03em; }
 .offers-text { color: var(--dim); max-width: 60ch; margin: 0; }
 .offer-grid { list-style: none; margin: 6px 0 8px; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .ocard {
-  display: flex; flex-direction: column; gap: 6px; height: 100%; min-height: 176px; padding: 16px 18px;
+  display: flex; flex-direction: column; gap: 6px; height: 100%; min-height: 196px; padding: 16px 18px;
   border: 1px solid var(--line); border-radius: var(--r-l); background: var(--ink-2); color: var(--cream);
   text-decoration: none; transition: border-color .2s var(--ease-out), transform .2s var(--ease-out);
 }
@@ -156,13 +156,15 @@ a.ocard:focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; }
 .ocard.is-skel { display: flex; justify-content: flex-end; }
 .ocard.is-skel span { display: block; height: 12px; border-radius: 6px; background: var(--ink-3); }
 .ocard.is-skel span:nth-child(1) { width: 60%; } .ocard.is-skel span:nth-child(2) { width: 40%; } .ocard.is-skel span:nth-child(3) { width: 50%; height: 22px; }
-.offers-fallback { color: var(--dim); margin: 0; }
+.offers-fallback { color: var(--dim); margin: 0; display: flex; align-items: center; }
+.offers-fallback[hidden], .offer-grid[hidden] { display: none; }
 @media (max-width: 1023px) { .offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .offers-now { padding-top: 64px; }
   .offers-now h2 { font-size: 30px; }
   .offer-grid { gap: 10px; }
-  .ocard { min-height: 160px; padding: 14px; }
+  /* Wysokość szkieletu = wysokość karty z dwiema liniami danych (bez skoku układu). */
+  .ocard { min-height: 228px; padding: 14px; }
   .ocard-price { font-size: 20px; }
   .ocard-icon { display: none; }
 }

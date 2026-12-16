@@ -7,7 +7,7 @@ MotoIQ to polski startup z Gdańska na wczesnym etapie. Na https://motoiq.eu mo�
 ## Co robi MotoIQ
 
 - **Oferty z dwóch portali w jednej liście**: Otomoto i sprzedajemy.pl, odświeżane co noc.
-- **Kolor bezpieczeństwa przy każdej ofercie**: zielony to bez zastrzeżeń, pomarańczowy to zastrzeżenia, czerwony to podwyższone ryzyko, szary to za mało danych. Ocena opiera się na 8 kluczowych informacjach o aucie (m.in. wypadek, uszkodzenie, przebieg na tle rocznika, cena na tle podobnych, rejestracja w Polsce, sprzedawca). Przy ocenie widać, co ją ustaliło.
+- **Kolor bezpieczeństwa przy każdej ofercie**: zielony to bez zastrzeżeń, pomarańczowy to zastrzeżenia, czerwony to podwyższone ryzyko, szary to za mało danych. Ocena opiera się na 8 kluczowych informacjach o aucie (m.in. wypadek, uszkodzenie, przebieg na tle rocznika, cena na tle podobnych, pochodzenie auta, sprzedawca). Przy ocenie widać, co ją ustaliło.
 - **Cena na tle podobnych aut**: porównanie z autami tego samego wariantu o zbliżonym roczniku, przebiegu i mocy. Pokazywane tylko tam, gdzie podobnych aut jest wystarczająco dużo (na przykład nie dla ofert z sprzedajemy.pl i części starszych roczników).
 - **Co pisze sprzedawca**: przy części ofert dosłowne fragmenty opisu o naprawach i usterkach, wybrane automatycznie. To cytaty z ogłoszenia, nie opinia MotoIQ.
 - **Kolejność od najbezpieczniejszych**: na górze oferty bez zastrzeżeń z najpełniejszymi danymi.
