@@ -1,0 +1,100 @@
+---
+// „Oferty dziś”: 4 karty z góry listy aplikacji (decyzja Łukasza 16.12.2026).
+//
+// Dane: GET https://app.motoiq.eu/api/polecane.json (motoiq-programme,
+// product/src/pages/api/polecane.json.ts): te same oferty i ta sama kolejność
+// co lista gościa, tylko dane auta i oceny (bez sprzedawcy, opisu, zdjęć
+// i linku do portalu), pamięć nginx 10 min, CORS tylko dla motoiq.eu.
+//
+// Karty wczytuje przeglądarka po załadowaniu strony, nie serwer landingu:
+// app.motoiq.eu blokuje roboty (robots.txt, X-Robots-Tag), więc dane ofert nie
+// trafiają do indeksu wyszukiwarek razem z landingiem (ocena prawna 26.11).
+// Do czasu odpowiedzi stoją szkielety tej samej wysokości (bez skoku układu).
+// Błąd albo brak odpowiedzi w 6 s: szkielety znikają, zostaje zdanie
+// i przycisk do aplikacji. Klik karty: zdarzenie offer_card_clicked.
+import { landing } from '../content/landing';
+import { APP_URL, FEATURED_URL } from '../lib/links';
+const t = landing.offers;
+const cfg = { feed: FEATURED_URL, app: APP_URL, below: t.below };
+---
+<section class="wrap offers-now" id="oferty-teraz" aria-labelledby="oferty-title" data-place="offers">
+  <p class="eyebrow">{t.eyebrow}</p>
+  <h2 id="oferty-title">{t.title} <span class="serif">{t.accent}</span></h2>
+  <p class="offers-text">{t.text}</p>
+  <ul class="offer-grid" data-offers aria-busy="true">
+    {[0, 1, 2, 3].map(() => <li class="ocard is-skel" aria-hidden="true"><span></span><span></span><span></span></li>)}
+  </ul>
+  <p class="offers-fallback" data-offers-fallback hidden>{t.fallback}</p>
+  <a class="btn btn-primary" href={APP_URL}>{t.cta} <span aria-hidden="true">→</span></a>
+</section>
+
+<script is:inline define:vars={{ cfg }}>
+  (function () {
+    var list = document.querySelector('[data-offers]');
+    var fallback = document.querySelector('[data-offers-fallback]');
+    if (!list) return;
+    var SAFETY = { green: 'is-ok', orange: 'is-warn', red: 'is-bad', none: 'is-unk' };
+    var nf = new Intl.NumberFormat('pl-PL');
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    function fail() {
+      list.hidden = true;
+      list.removeAttribute('aria-busy');
+      if (fallback) fallback.hidden = false;
+    }
+    function render(cards) {
+      list.textContent = '';
+      cards.forEach(function (c, i) {
+        if (!c || typeof c.id !== 'string' || !/^[0-9a-f-]{36}$/i.test(c.id)) return;
+        var li = el('li');
+        var a = el('a', 'ocard');
+        var u = new URL('detail', cfg.app);
+        u.searchParams.set('id', c.id);
+        u.searchParams.set('utm_source', 'landing');
+        u.searchParams.set('utm_medium', 'web');
+        u.searchParams.set('utm_campaign', 'oferty_dzis');
+        u.searchParams.set('utm_content', 'karta');
+        a.href = u.toString();
+        a.setAttribute('data-card', String(i + 1));
+        a.setAttribute('data-model', String(c.model || '').toLowerCase());
+        a.setAttribute('data-safety', String(c.safety || ''));
+        var top = el('div', 'ocard-top');
+        var pill = el('span', 'ocard-safety ' + (SAFETY[c.safety] || 'is-unk'));
+        pill.appendChild(el('i'));
+        pill.appendChild(document.createTextNode(String(c.safetyText || '')));
+        top.appendChild(pill);
+        if (c.key) {
+          var icon = el('span', 'ocard-icon');
+          icon.style.setProperty('--m', 'url(/img/models/' + String(c.key).replace(/[^a-z0-9]/g, '') + '.svg)');
+          icon.setAttribute('aria-hidden', 'true');
+          top.appendChild(icon);
+        }
+        a.appendChild(top);
+        a.appendChild(el('span', 'ocard-name', (c.brand ? c.brand + ' ' : '') + (c.model || '')));
+        var meta = [c.year, c.mileage != null ? nf.format(c.mileage) + ' km' : null, c.fuel].filter(Boolean).join(' · ');
+        a.appendChild(el('span', 'ocard-meta', meta));
+        a.appendChild(el('span', 'ocard-price', nf.format(c.price) + ' zł'));
+        if (typeof c.belowPct === 'number' && c.belowPct > 0) {
+          a.appendChild(el('span', 'ocard-below', '↓ ' + c.belowPct + '% ' + cfg.below));
+        }
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      list.removeAttribute('aria-busy');
+      if (!list.children.length) fail();
+    }
+    function load() {
+      var ctrl = 'AbortController' in window ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); fail(); }, 6000);
+      fetch(cfg.feed, { mode: 'cors', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+        .then(function (j) { clearTimeout(timer); render(Array.isArray(j && j.cards) ? j.cards.slice(0, 4) : []); })
+        .catch(function () { clearTimeout(timer); fail(); });
+    }
+    if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
+  })();
+</script>

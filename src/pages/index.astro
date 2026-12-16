@@ -7,6 +7,7 @@ import LotSpotlight from '../components/LotSpotlight.astro';
 import PhoneMock from '../components/PhoneMock.astro';
 import ModelIcon from '../components/ModelIcon.astro';
 import { APP_URL } from '../lib/links';
+import OffersNow from '../components/OffersNow.astro';
 import { landing as t } from '../content/landing';
 import '../styles/landing.css';
 
@@ -42,8 +43,8 @@ const FEATURE_ICONS = [
         <h1>{t.hero.title} <span class="serif">{t.hero.accent}</span></h1>
         <p class="lede">{t.hero.lede}</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#powiadom">{t.hero.ctaPrimary}</a>
-          <a class="btn btn-ghost" href={APP_URL}>{t.hero.ctaSecondary} <span aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href={APP_URL}>{t.hero.ctaPrimary} <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#powiadom">{t.hero.ctaSecondary}</a>
         </div>
       </div>
       <div class="scene"><HeroScene /></div>
@@ -59,6 +60,8 @@ const FEATURE_ICONS = [
         </ul>
       </div>
     </section>
+
+    <OffersNow />
 
     <section class="wrap how" id="jak" aria-labelledby="jak-title">
       <div class="sec-head">

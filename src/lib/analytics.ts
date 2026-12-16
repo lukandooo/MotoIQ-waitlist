@@ -16,4 +16,5 @@ export const EV = {
   seeOffers: 'see_offers_clicked',
   signupCta: 'signup_cta_clicked',
   signup: 'signup_submitted',
+  offerCard: 'offer_card_clicked',
 } as const;

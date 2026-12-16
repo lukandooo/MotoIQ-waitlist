@@ -21,18 +21,19 @@ export const landing = {
     title: 'MotoIQ · używane auto bez zgadywania', // do 60 znaków (36)
     // NOWE pola: dziś te teksty są wpisane na sztywno w src/layouts/Base.astro.
     // Base.astro musi zacząć je czytać stąd (osobna, drobna zmiana w kodzie).
-    description: 'Ponad 18 000 ofert używanych aut z Otomoto i sprzedajemy.pl. Przy każdej piszemy, co budzi wątpliwości. Golf, Passat, A4, Octavia, Kuga, Sportage.', // około 150 znaków (146), wyszukiwarki
+    description: 'Ponad 17 000 ofert używanych aut z Otomoto i sprzedajemy.pl. Przy każdej piszemy, co budzi wątpliwości. Golf, Passat, A4, Octavia, Kuga, Sportage.', // około 150 znaków (146), wyszukiwarki
     ogDescription: 'Używane auto bez zgadywania. Nie bierzemy pieniędzy od sprzedających, więc piszemy wprost, co budzi wątpliwości.', // około 120 znaków (112), podgląd linku
   },
 
   hero: {
-    badge: 'Bez ofert sponsorowanych. Ponad 18 000 ofert', // do 45 znaków (44); liczba aktywnych ofert zaokrąglona w dół
+    badge: 'Bez ofert sponsorowanych. Ponad 17 000 ofert', // do 45 znaków (44); liczba aktywnych ofert zaokrąglona w dół
     title: 'Używane auto bez', // razem z accent do 6 słów (4)
     accent: 'zgadywania.',
     lede: 'Nie sprzedajemy aut i nie bierzemy pieniędzy od sprzedających. Przy każdej ofercie z Otomoto i sprzedajemy.pl piszemy, co budzi wątpliwości.', // do 25 słów (20)
-    // Zmiana w index.astro: ctaPrimary prowadzi do #powiadom, ctaSecondary do APP_URL.
-    ctaPrimary: 'Zapisz się', // do 3 słów (2)
-    ctaSecondary: 'Zobacz oferty', // do 3 słów (2)
+    // Od 16.12.2026 (decyzja Łukasza: konwersja do aplikacji): ctaPrimary
+    // prowadzi do APP_URL, ctaSecondary do #powiadom.
+    ctaPrimary: 'Zobacz oferty', // do 3 słów (2)
+    ctaSecondary: 'Zapisz się', // do 3 słów (2)
     modelsHint: 'Albo wybierz swój model', // do 6 słów (4)
     madeIn: 'Polski produkt', // plakietka z flagą obok licznika, do 3 słów (2)
   },
@@ -41,9 +42,21 @@ export const landing = {
     madeIn: 'Zrobione w Gdańsku', // przy fladze w stopce, do 4 słów (3)
   },
 
+  // Sekcja z bieżącymi ofertami z góry listy aplikacji (16.12.2026). Teksty
+  // robocze do akceptacji Łukasza.
+  offers: {
+    eyebrow: 'Oferty dziś', // do 3 słów
+    title: 'Tak wygląda', // razem z accent do 6 słów
+    accent: 'góra listy.',
+    text: 'Cztery oferty, które nasza ocena stawia dziś najwyżej. Po jednej z modelu.', // do 15 słów
+    below: 'poniżej podobnych', // po liczbie procent: „24% poniżej podobnych”
+    cta: 'Zobacz wszystkie oferty', // do 4 słów
+    fallback: 'Nie udało się wczytać ofert. Pełna lista jest w aplikacji.',
+  },
+
   how: {
     eyebrow: 'Jak to działa', // do 3 słów (3)
-    title: 'Z ponad 18 000 ofert na górę trafiają te,', // razem z accent do 14 słów (12)
+    title: 'Z ponad 17 000 ofert na górę trafiają te,', // razem z accent do 14 słów (12)
     accent: 'którym warto się przyjrzeć.',
     // Etykiety na ilustracji placu (do 4 słów każda). Kolory są stałe i znaczą
     // to samo co w aplikacji: dwie zielone (bez zastrzeżeń), jedna czerwona
