@@ -68,11 +68,11 @@ const cfg = { feed: FEATURED_URL, app: APP_URL, below: t.below };
           var v = here.get(k);
           if (v) u.searchParams.set(k, v);
         });
-        if (!u.searchParams.has('utm_source')) {
-          u.searchParams.set('utm_source', 'landing');
-          u.searchParams.set('utm_medium', 'web');
-          u.searchParams.set('utm_campaign', 'oferty_dzis');
-        }
+        // Brakujące uzupełniamy pojedynczo: kampania gościa bez utm_source
+        // zostaje, a nie jest nadpisywana przez oferty_dzis.
+        if (!u.searchParams.has('utm_source')) u.searchParams.set('utm_source', 'landing');
+        if (!u.searchParams.has('utm_medium')) u.searchParams.set('utm_medium', 'web');
+        if (!u.searchParams.has('utm_campaign')) u.searchParams.set('utm_campaign', 'oferty_dzis');
         u.searchParams.set('utm_content', 'karta');
         a.href = u.toString();
         a.setAttribute('data-card', String(i + 1));

@@ -44,14 +44,15 @@ export const landing = {
 
   // Sekcja z wybranymi ofertami z listy aplikacji (16.12.2026). Karty spełniają
   // reguły z motoiq-programme product/src/lib/featured.ts (auto z Polski albo
-  // zarejestrowane w PL, zweryfikowane na Otomoto, bez usterek i poważnych szkód
-  // w opisie, przebieg do 20 tys. km na rok, cena 5 do 20% poniżej podobnych).
-  // Nagłówek z decyzji 16.12; ostatecznie teksty zatwierdza Łukasz.
+  // zarejestrowane w PL, zweryfikowane na Otomoto, zielona ocena, znana
+  // generacja, bez usterek i poważnych szkód w opisie, przebieg do 150 tys. km
+  // i do 20 tys. km na rok, cena 30 do 70 tys. zł i 5 do 20% poniżej podobnych).
+  // Nagłówek i opis zatwierdzone przez Łukasza 17.12.2026.
   offers: {
     eyebrow: 'Oferty dziś', // do 3 słów
     title: 'Wybrane oferty', // razem z accent do 6 słów
     accent: 'z dzisiejszej listy.',
-    text: 'Auta z Polski, bez usterek w opisie, z rozsądnym przebiegiem, 5 do 20% poniżej podobnych.', // do 15 słów (15)
+    text: 'Z polską rejestracją lub z Polski, bez usterek w opisie, 5 do 20% poniżej podobnych.', // do 15 słów (15); zatwierdzone 17.12
     below: 'poniżej podobnych', // po liczbie procent: „18% poniżej podobnych”
     cta: 'Zobacz wszystkie oferty', // do 4 słów
     fallback: 'Nie udało się wczytać ofert. Pełna lista jest w aplikacji.',
