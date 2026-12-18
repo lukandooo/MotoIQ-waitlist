@@ -129,3 +129,43 @@ h1, h2, h3 { text-wrap: balance; letter-spacing: -0.03em; }
 .hero .btn-ghost { background: color-mix(in srgb, var(--ink) 70%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .badges { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
 .made { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--dim); }
+
+/* ── Oferty dziś (16.12.2026) ──────────────────────────────────────────── */
+.offers-now { padding-top: 96px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.offers-now h2 { font-size: 40px; line-height: 1.1; font-weight: 600; }
+.offers-now h2 .serif { color: var(--sun-3); }
+.offers-text { color: var(--dim); max-width: 60ch; margin: 0; }
+.offer-grid { list-style: none; margin: 6px 0 8px; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.ocard {
+  display: flex; flex-direction: column; gap: 6px; height: 100%; min-height: 196px; padding: 16px 18px;
+  border: 1px solid var(--line); border-radius: var(--r-l); background: var(--ink-2); color: var(--cream);
+  text-decoration: none; transition: border-color .2s var(--ease-out), transform .2s var(--ease-out);
+}
+a.ocard:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+a.ocard:focus-visible { outline: 2px solid var(--lilac); outline-offset: 3px; }
+.ocard-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.ocard-safety { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 11px; border-radius: var(--pill); border: 1px solid currentColor; font-size: 13px; font-weight: 600; }
+.ocard-safety i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.ocard-safety.is-ok { color: var(--ok); } .ocard-safety.is-warn { color: var(--warn); }
+.ocard-safety.is-bad { color: var(--bad); } .ocard-safety.is-unk { color: var(--dim); }
+.ocard-icon { display: block; flex: none; width: 58px; height: 24px; background: var(--dim); -webkit-mask: var(--m) center bottom / contain no-repeat; mask: var(--m) center bottom / contain no-repeat; }
+.ocard-name { font-size: 18px; font-weight: 600; }
+.ocard-meta { font-size: 13px; color: var(--dim); }
+.ocard-price { font-size: 24px; font-weight: 650; letter-spacing: -.02em; margin-top: auto; font-variant-numeric: tabular-nums; }
+.ocard-below { font-size: 13px; font-weight: 600; color: var(--ok); }
+.ocard.is-skel { display: flex; justify-content: flex-end; }
+.ocard.is-skel span { display: block; height: 12px; border-radius: 6px; background: var(--ink-3); }
+.ocard.is-skel span:nth-child(1) { width: 60%; } .ocard.is-skel span:nth-child(2) { width: 40%; } .ocard.is-skel span:nth-child(3) { width: 50%; height: 22px; }
+.offers-fallback { color: var(--dim); margin: 0; display: flex; align-items: center; }
+.offers-fallback[hidden], .offer-grid[hidden] { display: none; }
+@media (max-width: 1023px) { .offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .offers-now { padding-top: 64px; }
+  .offers-now h2 { font-size: 30px; }
+  .offer-grid { gap: 10px; }
+  /* Wysokość szkieletu = wysokość karty z nazwą i danymi w dwóch liniach („Volkswagen Passat”), bez skoku układu. */
+  .ocard { min-height: 254px; padding: 14px; }
+  .ocard-price { font-size: 20px; }
+  .ocard-icon { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { a.ocard:hover { transform: none; } }
