@@ -95,7 +95,7 @@ export const landing = {
 
   price: {
     eyebrow: 'Cennik',
-    // DO AKCEPTACJI ŁUKASZA (1.01.2027). Cena i okres muszą być takie same jak
+    // Zaakceptowane przez Łukasza 1.01.2027. Cena i okres muszą być takie same jak
     // PACKAGE_PRICE i PACKAGE_DAYS w motoiq-programme, product/src/lib/package-sale.ts.
     title: '199 zł', // razem z accent do 6 słów (5)
     accent: 'za 90 dni.',
