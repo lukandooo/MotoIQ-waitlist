@@ -103,7 +103,7 @@ export const landing = {
     text: 'Najlepsze oferty podane na tacy, bez godzin przeglądania, analizowania i filtrowania. Masz czas, żeby na spokojnie znaleźć auto dla siebie. Płacisz raz.', // 23 słowa, świadomie ponad limit 15
     // Zawartość pakietu (decyzja z 1.01, pkt 7), zgodna z app.motoiq.eu/pakiet.
     items: [
-      'Codzienny Wybór dnia: 5 najlepszych ofert na model',
+      'Codzienny Wybór dnia: do 5 najlepszych ofert na model',
       'Lista „Polecane przez MotoIQ” z powodami, dla których oferta jest wysoko',
       'Pełny zwrot w 14 dni, także gdy korzystasz z pakietu',
     ],
