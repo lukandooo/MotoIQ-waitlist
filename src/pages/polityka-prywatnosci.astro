@@ -14,7 +14,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 
 <Base
   title="Polityka prywatności · MotoIQ"
-  description="Kto odpowiada za dane w MotoIQ, jakie dane zbieramy przy zapisie na powiadomienia i przeglądaniu ofert, jak długo je trzymamy i jakie masz prawa."
+  description="Kto odpowiada za dane w MotoIQ, jakie dane zbieramy przy przeglądaniu ofert, zapisie na powiadomienia i zakupie pakietu, jak długo je trzymamy i jakie masz prawa."
   ogDescription="Polityka prywatności MotoIQ."
 >
   <SiteHeader />
@@ -27,7 +27,7 @@ import SiteFooter from '../components/SiteFooter.astro';
       </div>
 
       <h1 class="pp-title">Polityka prywatności <em>MotoIQ</em></h1>
-      <p class="pp-date mono">Obowiązuje od 2 grudnia 2026 r.</p>
+      <p class="pp-date mono">Obowiązuje od 8 stycznia 2027 r.</p>
 
       <section id="administrator">
         <h2>1. Kto odpowiada za dane</h2>
@@ -43,9 +43,9 @@ import SiteFooter from '../components/SiteFooter.astro';
       <section id="przegladanie">
         <h2>3. Przeglądasz oferty</h2>
         <ul>
-          <li>Nie zakładasz konta i nie podajesz żadnych danych.</li>
-          <li>Nie używamy ciasteczek ani narzędzi reklamowych i nie zapisujemy niczego w pamięci Twojej przeglądarki.</li>
-          <li><strong>Statystyki odwiedzin.</strong> Liczymy wejścia na strony <code>motoiq.eu</code> i <code>app.motoiq.eu</code> oraz kilka kliknięć: przejście do ofert, zapis na powiadomienia, użycie szybkiego filtra, otwarcie oferty i przejście do ogłoszenia na portalu. Używamy do tego narzędzia PostHog w trybie bez ciasteczek: nic nie zapisujemy na Twoim urządzeniu i nie nadajemy Ci stałego identyfikatora. PostHog dostaje adres odwiedzanej strony, adres strony, z której przychodzisz, parametry kampanii z adresu (<code>utm</code>), typ przeglądarki i urządzenia, czas spędzony na stronie oraz informacje o błędach technicznych skryptów strony (treść błędu i miejsce w kodzie). Adresu IP nie przechowujemy. Nie łączymy tych danych z danymi z formularza zapisu. Dane są przechowywane na serwerach w UE (Frankfurt) najdłużej 12 miesięcy. Zalogowanych członków zespołu nie liczymy. Po co: żeby wiedzieć, czy serwis jest używany i które kampanie przyprowadzają odwiedzających. Podstawa: nasz prawnie uzasadniony interes, czyli rozwój serwisu i ocena kampanii (art. 6 ust. 1 lit. f RODO). Możesz się sprzeciwić, pisząc na <a href="mailto:kontakt@motoiq.eu">kontakt@motoiq.eu</a>, albo zablokować skrypty pomiaru w przeglądarce.</li>
+          <li>Do przeglądania ofert nie potrzebujesz konta i nie podajesz żadnych danych.</li>
+          <li>Bez logowania nie używamy ciasteczek ani narzędzi reklamowych i nie zapisujemy niczego w pamięci Twojej przeglądarki.</li>
+          <li><strong>Statystyki odwiedzin.</strong> Liczymy wejścia na strony <code>motoiq.eu</code> i <code>app.motoiq.eu</code> oraz kilka kliknięć: przejście do ofert, zapis na powiadomienia, użycie szybkiego filtra, otwarcie oferty i przejście do ogłoszenia na portalu. Używamy do tego narzędzia PostHog w trybie bez ciasteczek: nic nie zapisujemy na Twoim urządzeniu i nie nadajemy Ci stałego identyfikatora. PostHog dostaje adres odwiedzanej strony, adres strony, z której przychodzisz, parametry kampanii z adresu (<code>utm</code>), typ przeglądarki i urządzenia, czas spędzony na stronie oraz informacje o błędach technicznych skryptów strony (treść błędu i miejsce w kodzie). Adresu IP nie przechowujemy. Nie łączymy tych danych z danymi z formularza zapisu. Dane są przechowywane na serwerach w UE (Frankfurt) najdłużej 12 miesięcy. Wizyt zalogowanych osób nie liczymy. Po co: żeby wiedzieć, czy serwis jest używany i które kampanie przyprowadzają odwiedzających. Podstawa: nasz prawnie uzasadniony interes, czyli rozwój serwisu i ocena kampanii (art. 6 ust. 1 lit. f RODO). Możesz się sprzeciwić, pisząc na <a href="mailto:kontakt@motoiq.eu">kontakt@motoiq.eu</a>, albo zablokować skrypty pomiaru w przeglądarce.</li>
           <li><strong>Logi serwera.</strong> Przy każdym wejściu serwer zapisuje adres IP, datę i godzinę, adres strony, kod odpowiedzi i nazwę przeglądarki. Używamy ich tylko do utrzymania serwisu, ochrony przed nadużyciami (limit zapytań z jednego adresu) i szukania błędów. Logi są usuwane automatycznie po 15 dniach. Podstawa: nasz prawnie uzasadniony interes, czyli bezpieczeństwo i działanie serwisu (art. 6 ust. 1 lit. f RODO).</li>
           <li><strong>Zdjęcia ofert</strong> wczytują się bezpośrednio z serwerów portali (Otomoto, sprzedajemy.pl). Twoja przeglądarka łączy się wtedy z tymi serwerami, które widzą Twój adres IP i działają według własnych zasad prywatności.</li>
         </ul>
@@ -83,8 +83,31 @@ import SiteFooter from '../components/SiteFooter.astro';
       </section>
 
       <section id="konta">
-        <h2>7. Konta zespołu</h2>
-        <p>Konta zakładamy ręcznie wyłącznie dla zespołu i osób testujących. Przechowujemy adres e-mail i hasło w postaci zaszyfrowanej (Supabase Auth). Po zalogowaniu przeglądarka dostaje ciasteczka sesji, bez których logowanie nie działa. Nie służą do śledzenia.</p>
+        <h2>7. Kupujesz pakiet i masz konto</h2>
+
+        <h3 id="zakup">Zakup pakietu (<code>app.motoiq.eu</code>)</h3>
+        <ul>
+          <li><strong>Co zbieramy:</strong> adres e-mail i dane podane przy płatności (na przykład imię i nazwisko), numer zamówienia, datę, kwotę, status i identyfikator płatności, godzinę zaznaczenia oświadczeń i wersję regulaminu, a także daty początku i końca dostępu. Jeśli poprosisz o rachunek, także dane potrzebne do jego wystawienia.</li>
+          <li><strong>Płatność obsługuje Stripe.</strong> Dane karty lub BLIK podajesz na stronie Stripe. Nie widzimy pełnego numeru karty ani kodu BLIK i ich nie przechowujemy.</li>
+          <li><strong>Po co i na jakiej podstawie:</strong>
+            <ul>
+              <li>żeby zawrzeć i wykonać umowę: założyć konto, dać dostęp, wysłać potwierdzenie, przyjąć odstąpienie i zwrócić pieniądze (art. 6 ust. 1 lit. b RODO);</li>
+              <li>żeby rozliczyć podatki, prowadzić ewidencję sprzedaży i rozpatrzyć reklamację (art. 6 ust. 1 lit. c RODO);</li>
+              <li>żeby móc wykazać przebieg zakupu i bronić się przed roszczeniami, co jest naszym prawnie uzasadnionym interesem (art. 6 ust. 1 lit. f RODO).</li>
+            </ul>
+          </li>
+          <li><strong>Czy musisz podać dane:</strong> nie, ale bez adresu e-mail i danych do płatności nie sprzedamy pakietu.</li>
+          <li><strong>Jak długo:</strong> ewidencję sprzedaży i rachunki przez 5 lat od końca roku, w którym minął termin zapłaty podatku. Potwierdzenie umowy i korespondencję o zakupie do przedawnienia roszczeń, najdłużej 6 lat od końca roku, w którym skończył się dostęp.</li>
+          <li>Przy zakupie nie podejmujemy wobec Ciebie automatycznych decyzji. Stripe sprawdza płatności pod kątem oszustw według własnych zasad.</li>
+        </ul>
+
+        <h3>Konto</h3>
+        <ul>
+          <li>Konta zakładamy ręcznie dla osób, które kupiły pakiet, dla zespołu i dla osób testujących.</li>
+          <li><strong>Co przechowujemy:</strong> adres e-mail, hasło w postaci zaszyfrowanej oraz daty założenia konta i ostatniego logowania (Supabase Auth).</li>
+          <li><strong>Ciasteczka sesji:</strong> przeglądarka dostaje je po zalogowaniu. Bez nich logowanie nie działa. Nie służą do śledzenia.</li>
+          <li><strong>Jak długo:</strong> konto z pakietu usuwamy w ciągu 30 dni od końca dostępu, chyba że kupisz kolejny pakiet. Możesz poprosić o usunięcie wcześniej, pisząc na <a href="mailto:kontakt@motoiq.eu">kontakt@motoiq.eu</a>. Konto jest wtedy zamykane razem z dostępem.</li>
+        </ul>
       </section>
 
       <section id="odbiorcy">
@@ -92,12 +115,14 @@ import SiteFooter from '../components/SiteFooter.astro';
         <p>Nie sprzedajemy danych. Korzystamy z dostawców, którzy przetwarzają dane w naszym imieniu:</p>
         <ul>
           <li>Hetzner Online GmbH, Niemcy: serwer serwisu <code>app.motoiq.eu</code>;</li>
-          <li>Supabase: baza danych i logowanie zespołu, serwery we Frankfurcie;</li>
+          <li>Supabase: baza danych i logowanie, serwery we Frankfurcie;</li>
           <li>Cloudflare: obsługa domeny, strony <code>motoiq.eu</code>, formularza zapisu i przekazywania poczty;</li>
           <li>Tally BV, Belgia: formularz opinii;</li>
           <li>OpenRouter i Anthropic, USA: analiza treści ogłoszeń, bez danych osób odwiedzających;</li>
           <li>PostHog Inc., USA: statystyki odwiedzin bez ciasteczek, dane przechowywane na serwerach w UE (Frankfurt). Jeśli dane trafiają poza EOG, odbywa się to na podstawie standardowych klauzul umownych lub EU-US Data Privacy Framework, zgodnie z warunkami dostawcy.</li>
         </ul>
+        <p><strong>Stripe</strong> (Stripe Payments Europe, Limited, Irlandia) obsługuje płatności i zwroty. Część danych przetwarza w naszym imieniu, a część jako osobny administrator, na przykład żeby zapobiegać oszustwom i spełniać własne obowiązki prawne. Dane mogą trafić do USA na podstawie EU-US Data Privacy Framework lub standardowych klauzul umownych. Szczegóły: <a href="https://stripe.com/privacy" rel="noopener">stripe.com/privacy</a>.</p>
+        <p>Dane o sprzedaży możemy też przekazać organom, gdy wymaga tego prawo, na przykład urzędowi skarbowemu.</p>
         <p>Cloudflare może ustawiać techniczne ciasteczko bezpieczeństwa (<code>__cf_bm</code>), służące ochronie przed botami; nie służy do śledzenia.</p>
       </section>
 
@@ -199,6 +224,10 @@ import SiteFooter from '../components/SiteFooter.astro';
     gap: var(--space-2);
     padding-left: 1.2em;
     list-style: disc;
+  }
+
+  .pp ul ul {
+    margin-top: var(--space-2);
   }
 
   .pp strong {
