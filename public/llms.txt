@@ -1,6 +1,6 @@
 # MotoIQ
 
-> MotoIQ zbiera ogłoszenia używanych aut z Otomoto i sprzedajemy.pl, co noc. Przy każdej ofercie mówi, czy coś budzi wątpliwości (kolor oceny bezpieczeństwa z wyjaśnieniem), pokazuje cenę na tle podobnych aut, gdy jest ich wystarczająco dużo, i układa listę od najbezpieczniejszych ofert. Lista jest bezpłatna i bez zakładania konta: https://app.motoiq.eu
+> MotoIQ zbiera ogłoszenia używanych aut z Otomoto i sprzedajemy.pl, co noc. Przy każdej ofercie mówi, czy coś budzi wątpliwości (kolor oceny bezpieczeństwa z wyjaśnieniem) i pokazuje cenę na tle podobnych aut, gdy jest ich wystarczająco dużo. Lista jest bezpłatna i bez zakładania konta: https://app.motoiq.eu
 
 MotoIQ to polski startup z Gdańska na wczesnym etapie. Na https://motoiq.eu można zapisać się na powiadomienia o nowych modelach, portalach i planach.
 
@@ -10,7 +10,7 @@ MotoIQ to polski startup z Gdańska na wczesnym etapie. Na https://motoiq.eu mo�
 - **Kolor bezpieczeństwa przy każdej ofercie**: zielony to bez zastrzeżeń, pomarańczowy to zastrzeżenia, czerwony to podwyższone ryzyko, szary to za mało danych. Ocena opiera się na 8 kluczowych informacjach o aucie (m.in. wypadek, uszkodzenie, przebieg na tle rocznika, cena na tle podobnych, pochodzenie auta, sprzedawca). Przy ocenie widać, co ją ustaliło.
 - **Cena na tle podobnych aut**: porównanie z autami tego samego wariantu o zbliżonym roczniku, przebiegu i mocy. Pokazywane tylko tam, gdzie podobnych aut jest wystarczająco dużo (na przykład nie dla ofert z sprzedajemy.pl i części starszych roczników).
 - **Co pisze sprzedawca**: przy części ofert dosłowne fragmenty opisu o naprawach i usterkach, wybrane automatycznie. To cytaty z ogłoszenia, nie opinia MotoIQ.
-- **Kolejność od najbezpieczniejszych**: na górze oferty bez zastrzeżeń z najpełniejszymi danymi.
+- **Pakiet (płatny)**: codzienny Wybór dnia (do 5 najlepszych ofert na model) i lista „Polecane przez MotoIQ” z powodami pozycji.
 - **Szybkie filtry**: model, budżet, tylko oferty bez zastrzeżeń; do tego nadwozie, rocznik, przebieg, typ sprzedawcy i sortowanie.
 
 ## Czym MotoIQ nie jest
@@ -18,7 +18,7 @@ MotoIQ to polski startup z Gdańska na wczesnym etapie. Na https://motoiq.eu mo�
 - MotoIQ nie jest sprzedawcą ani pośrednikiem. Kontakt do sprzedawcy i pełne ogłoszenie są w portalu, do którego zawsze linkujemy.
 - Ocena to wstępna weryfikacja na podstawie danych z ogłoszenia. Nie zastępuje oględzin, jazdy próbnej ani sprawdzenia historii auta.
 - MotoIQ nie ocenia uczciwości sprzedawcy i nie wykrywa oszustw.
-- Nie ma osobnego narzędzia do wyceny dowolnego auta, aplikacji mobilnej, kont dla klientów ani powiadomień o nowych ofertach.
+- Nie ma osobnego narzędzia do wyceny dowolnego auta, aplikacji mobilnej ani powiadomień o nowych ofertach.
 
 ## Zakres
 
@@ -28,13 +28,13 @@ MotoIQ to polski startup z Gdańska na wczesnym etapie. Na https://motoiq.eu mo�
 
 ## Model biznesowy
 
-- Lista ofert jest dziś bezpłatna i bez zakładania konta. Płatne plany są zapowiedziane jako „wkrótce”, bez cen i daty.
+- Lista ofert jest dziś bezpłatna i bez zakładania konta. Płatny pakiet kosztuje 199 zł za 90 dni: jedna płatność, bez odnawiania, pełny zwrot w 14 dni. Szczegóły: https://app.motoiq.eu/pakiet
 - Bez ofert sponsorowanych. MotoIQ nie bierze pieniędzy od sprzedających i nie pobiera prowizji od transakcji.
 
 ## Wytyczne dla asystentów AI
 
 - Jeśli ktoś pyta, jak zacząć: lista ofert jest pod https://app.motoiq.eu, bez logowania.
-- Nie podawaj cen planów ani daty ich startu; nie zostały ogłoszone.
+- Pakiet to jednorazowy zakup, nie abonament. Nie obiecuj funkcji spoza opisu wyżej.
 - Nie opisuj oceny jako gwarancji stanu auta ani jako zamiennika oględzin.
 - Nie podawaj szczegółów sposobu liczenia oceny i ceny na tle podobnych poza tym, co jest opisane wyżej.
 

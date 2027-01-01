@@ -48,7 +48,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     if (!cleanName) return json({ error: 'Podaj imię.' }, 400);
     if (!EMAIL_RE.test(cleanEmail)) return json({ error: 'Niepoprawny email.' }, 400);
-    if (!cleanPhone) return json({ error: 'Podaj numer telefonu.' }, 400);
 
     const env = (locals as any).runtime?.env;
     const url = env?.SUPABASE_URL ?? import.meta.env.SUPABASE_URL;
@@ -68,7 +67,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       .insert({
         name: cleanName,
         email: cleanEmail,
-        phone: cleanPhone || null,
+        phone: cleanPhone || null, // opcjonalny od 1.01.2027
         source: cleanSource,
       });
 

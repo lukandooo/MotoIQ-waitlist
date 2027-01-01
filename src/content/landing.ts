@@ -95,11 +95,20 @@ export const landing = {
 
   price: {
     eyebrow: 'Cennik',
-    title: 'Teraz bez opłat.', // razem z accent do 6 słów (5)
-    accent: 'Plany wkrótce.',
-    text: 'Bez zakładania konta. O płatnych planach dowiedzą się najpierw osoby z listy mailowej.', // do 15 słów (13); zobowiązanie: lista mailowa pierwsza
-    // Zmiana w index.astro: ctaPrimary prowadzi do #powiadom, ctaSecondary do APP_URL.
-    ctaPrimary: 'Zapisz się', // do 3 słów (2)
+    // Zaakceptowane przez Łukasza 1.01.2027. Cena i okres muszą być takie same jak
+    // PACKAGE_PRICE i PACKAGE_DAYS w motoiq-programme, product/src/lib/package-sale.ts.
+    title: '199 zł', // razem z accent do 6 słów (5)
+    accent: 'za 90 dni.',
+    // Kierunek Łukasza z 1.01: korzyść prostym językiem, bez nazw funkcji.
+    text: 'Najlepsze oferty podane na tacy, bez godzin przeglądania, analizowania i filtrowania. Masz czas, żeby na spokojnie znaleźć auto dla siebie. Płacisz raz.', // 23 słowa, świadomie ponad limit 15
+    // Zawartość pakietu (decyzja z 1.01, pkt 7), zgodna z app.motoiq.eu/pakiet.
+    items: [
+      'Codzienny Wybór dnia: do 5 najlepszych ofert na model',
+      'Lista „Polecane przez MotoIQ” z powodami, dla których oferta jest wysoko',
+      'Pełny zwrot w 14 dni, także gdy korzystasz z pakietu',
+    ],
+    // W index.astro: ctaPrimary prowadzi do PACKAGE_URL, ctaSecondary do APP_URL.
+    ctaPrimary: 'Zobacz pakiet', // do 3 słów (2)
     ctaSecondary: 'Zobacz oferty', // do 3 słów (2)
   },
 
