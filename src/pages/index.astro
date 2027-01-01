@@ -6,7 +6,7 @@ import HeroScene from '../components/HeroScene.astro';
 import LotSpotlight from '../components/LotSpotlight.astro';
 import PhoneMock from '../components/PhoneMock.astro';
 import ModelIcon from '../components/ModelIcon.astro';
-import { APP_URL } from '../lib/links';
+import { APP_URL, PACKAGE_URL } from '../lib/links';
 import OffersNow from '../components/OffersNow.astro';
 import { landing as t } from '../content/landing';
 import '../styles/landing.css';
@@ -103,7 +103,7 @@ const FEATURE_ICONS = [
           <p class="muted">{t.price.text}</p>
         </div>
         <div class="price-actions">
-          <a class="btn btn-primary" href="#powiadom">{t.price.ctaPrimary}</a>
+          <a class="btn btn-primary" href={PACKAGE_URL}>{t.price.ctaPrimary}</a>
           <a class="btn btn-ghost" href={APP_URL}>{t.price.ctaSecondary}</a>
         </div>
       </div>
@@ -122,7 +122,7 @@ const FEATURE_ICONS = [
           <div class="fields">
             <label class="fld"><span>E-mail</span><input id="email" name="email" type="email" required autocomplete="email" placeholder="jan@example.com" /></label>
             <label class="fld"><span>Imię</span><input id="name" name="name" type="text" required autocomplete="given-name" placeholder="Jan" /></label>
-            <label class="fld"><span>Telefon</span><input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+48 123 456 789" /></label>
+            <label class="fld"><span>Telefon (opcjonalnie)</span><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+48 123 456 789" /></label>
           </div>
           <!-- honeypot dla botów -->
           <label class="hp" aria-hidden="true">Firma<input id="company" name="company" type="text" tabindex="-1" autocomplete="off" /></label>
